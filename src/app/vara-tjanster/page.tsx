@@ -1,5 +1,4 @@
 import CtaBand from "@/components/sections/CtaBand";
-import TrustSection from "@/components/sections/TrustSection";
 import GallerySection from "@/components/sections/GallerySection";
 import CenterSection from "@/components/sections/CenterSection";
 import ServicesSection from "@/components/sections/ServicesSection";
@@ -51,7 +50,6 @@ export default function Page() {
         text="Elektriker i Lindesberg"
         image="/hero-image002.webp"
       />
-      <TrustSection />
       <ServicesSection />
       <GallerySection />
       <CenterSection {...rotBand} />

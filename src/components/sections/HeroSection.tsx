@@ -3,42 +3,42 @@ import Button from "../buttons/Button";
 
 const HeroSection = () => {
   return (
-    <section className="on-dark relative isolate flex min-h-[88svh] items-end overflow-hidden bg-primary text-background md:min-h-[min(100svh,60rem)] md:items-center">
+    <section className="on-dark relative isolate flex min-h-[max(70vh,82svh)] items-center overflow-hidden bg-primary text-background lg:min-h-[max(70vh,88svh)]">
       <Image
         src="/tc-elservice-vindkraft.webp"
         alt="TC Elservice firmabil vid vindkraftverk i skogen"
         fill
         priority
         fetchPriority="high"
-        sizes="100vw"
+        sizes="max(100vw, 166svh)"
         quality={85}
-        className="-z-20 object-cover object-[96%_bottom] max-md:!h-[min(105vw,52svh)] md:object-[90%_bottom]"
+        className="-z-20 object-cover object-[92%_bottom] lg:object-[90%_bottom]"
       />
       {/* Toning för läsbarhet: tyngst bakom texten, bilden får andas till höger */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-transparent to-black/50 max-md:h-[min(105vw,52svh)] max-md:via-[15%] md:bg-gradient-to-r md:from-black/75 md:via-black/45 md:to-black/10"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(0,0,0,.52),rgba(0,0,0,.65)_42%,rgba(0,0,0,.62)_65%,transparent_84%)] lg:bg-gradient-to-r lg:from-black/75 lg:via-black/45 lg:to-black/10"
       />
-      <div className="max-page-width pb-14 pt-[min(105vw,52svh)] md:py-32">
-        <div className="flex max-w-[48rem] flex-col gap-5 md:gap-6">
+      <div className="max-page-width pb-[min(30svh,18rem)] pt-[calc(var(--header-h)+env(safe-area-inset-top)+2rem)] lg:py-32">
+        <div className="flex max-w-[48rem] flex-col gap-4 md:gap-6">
           <p className="rise eyebrow text-accent">
             Elektriker i Örebro & Lindesberg
           </p>
-          <h1 className="rise rise-delay text-[clamp(1.875rem,1.2rem+1.9vw,2.875rem)]">
+          <h1 className="rise rise-delay text-[clamp(1.25rem,6vw,1.5rem)] leading-[1.2] md:text-[clamp(1.625rem,2.5vw,2.25rem)]">
             Vi fixar allt från små reparationer till stora elprojekt med
             kvalitet och snabb service{"\u00a0"}– vi har lösningen!
           </h1>
-          <div className="rise rise-delay mt-4 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">
+          <div className="rise rise-delay mt-2 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap">
             <Button
               href="/offertforfragan"
               text="Kom i kontakt med oss"
-              className="w-full min-[420px]:w-fit"
+              className="w-full min-[480px]:w-fit"
             />
             <Button
               href="/vara-tjanster"
               text="Se våra tjänster"
               variant="outline-light"
-              className="w-full min-[420px]:w-fit"
+              className="w-full min-[480px]:w-fit"
             />
           </div>
         </div>

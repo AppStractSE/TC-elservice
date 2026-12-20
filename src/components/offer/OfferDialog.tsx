@@ -34,7 +34,7 @@ const OfferDialog = forwardRef<HTMLDialogElement, Props>(({ active }, ref) => {
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-2">
             <h2 id="offertmodal-rubrik" className="text-2xl md:text-3xl">
-              Boka oss
+              Offertförfrågan
             </h2>
             <p className="text-primary/75">
               Berätta kort vad du behöver hjälp med. Normalt återkopplar vi

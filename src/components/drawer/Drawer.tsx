@@ -72,7 +72,7 @@ const Drawer = forwardRef<HTMLDialogElement, Props>(
               })}
             <Button
               href="/offertforfragan"
-              text="Boka oss"
+              text="Offertförfrågan"
               className="mt-5 w-full sm:w-fit"
             />
           </nav>

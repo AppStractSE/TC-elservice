@@ -1,50 +1,46 @@
-# TC Elservice – essens
+# TC Elservice – essensen
 
-Skärmdumpar (före): `.redesign/before/` – 6 sidor × 320, 390, 768, 1366, 1920 och 2560 px.
-Mappen är lokalt exkluderad från git.
+**Behåll känslan av en lokal elektriker som går att nå.** Ortsnamnen i första vyn, bilderna av Ton vid elskåpet och loggan på firmabilen gör mer för igenkänningen än de återkommande tjänstekorten.
 
-## Detta ÄR TC Elservice (behålls)
+![Startsidan på mobil, laptop och stor skärm](.redesign/nulage/oversikt.png)
 
-| | |
-|---|---|
-| **Logga** | Ordmärket "TC ELSERVICE" med cyanfärgat **E**. Svart version (`logo.png`) och vit version (`logo_white.png`). |
-| **Färger** | Nästan svart `#1B1B1B` (text, footer). Krämvit bakgrund `#FDFBF5`. Cyan som accent, samma som E:et i loggan (`#22D3EE` i temat, `cyan-500 #06B6D4` i koden). Mörk petrol (`cyan-950`/`cyan-900`) på sekundära knappar. |
-| **Typsnitt** | DM Sans: rundad, vänlig och modern geometrisk sans. Rubrikerna i medium vikt. |
-| **Bilder** | Riktiga jobbfoton: Ton vid elskåpet, firmabilen med logga, laddbox, Plejd-appen och elcentraler. Plus några stockbilder (hero med handskar, miniräknare, mobil). |
-| **Tonläge** | Lokalt, personligt och rakt: "vi har lösningen!", "Varmt välkomna", "Ton". Ett litet företag med stora ambitioner. Du-tilltal. |
-| **Struktur** | Hem → Våra tjänster (6 undersidor) → Om oss → Rotavdrag (kalkylator) → Offertförfrågan (formulär). Sektionerna växlar mellan text och bild, och en mörk footer avslutar. |
-| **Det kunderna använder** | 1. **Offertförfrågan** (formulär, förval av tjänst via `?s=`). 2. **Telefon** `+46 70-606 96 68` och **e-post** (bara i footern). 3. **Adress** med länk till Google Maps i footern. Ingen inbäddad karta. 4. **ROT-kalkylatorn**. 5. Instagram. |
-| **SEO** | Titelmall `%s \| TC Elservice`, OG/Twitter per sida, sitemap och robots, `lang="sv"`. URL:erna rörs inte. |
+## Underlag
 
-## Daterat eller rörigt (och varför)
+[Publicerade sajten](https://tc-elservice.se/) granskad 20 december 2026. Den lokala grenen `redesign-2026` innehåller redan en annan design. Förebilderna visar den publicerade versionen.
 
-**Fungerar inte för alla**
-- **Utan JavaScript är sajten tom:** header, hero-text och tjänstekort ligger kvar på `opacity: 0` (se `before/nojs-home-390.png`).
-- Varje sektion tonas in med en fördröjning på 0,25 s × sektionens index, så den sista visas först efter ungefär 2 s. Animationen ignorerar `prefers-reduced-motion`.
-- Krämbakgrunden sätts av JS efter laddning. Sidan blinkar därför först vit och sedan krämfärgad.
-- Vit text på cyan (headerknappen när man har scrollat) har kontrasten cirka 2,4:1, vilket underkänns.
-- Formuläret skickas bara via JS. Fältens `<label>` saknar koppling till fälten, eftersom `id` saknas.
-- Fokusmarkeringar saknas eller är bortplockade. Hamburgerknappen saknar namn. Scrollbaren är dold.
+[66 helsidesbilder](.redesign/nulage/) från 11 sidor i Edge vid 320, 390, 768, 1366, 1920 och 2560 px. Bilderna ligger lokalt utanför Git. [Alla sidor på mobil](.redesign/nulage/mobil.png) · [Mobil](.redesign/nulage/hem-390.png) · [Laptop](.redesign/nulage/hem-1366.png) · [Stor skärm](.redesign/nulage/hem-2560.png)
 
-**Visuellt brus**
-- Fyra knappstilar (svart, petrol, cyan och textlänk med pil) utan tydlig logik.
-- Grå linjer mellan varje sektion, och varje sektion har samma vikt. Inget tydligt huvudspår.
-- Tjänsterna visas **två gånger** på startsidan: först som karusell, sedan som rutnät. Namnen skiljer sig också åt ("Elinstallationer" och "El- & styrinstallation").
-- Tjänstekortens höjd är fast (300 px), vilket lämnar mycket tomrum. Karusellen på mobil visar ett halvt kort och prickar.
-- Rubriker med `tracking-wide` och brödtext med `tracking-wider` och `leading-loose` gör texten luftig men svårläst. Rubrikhierarkin hoppar (h2 före h1, h5/h6 i footern).
-- Telefonnumret syns bara i footern, trots att det är det viktigaste kontaktsättet för en elektriker.
-- Hero-bilden på 2560 px blir enorm, och texten svävar mitt i bilden.
+## Det som ska kännas igen
 
-**Tungt**
-- Bilderna är PNG på 200–400 KB, alla med `priority` och `quality={100}`. Allt laddas direkt.
-- Karusellbiblioteket Splide laddas bara för fyra kort.
+| Del | Behåll |
+| --- | --- |
+| Logga | TC ELSERVICE i versaler med cyanblått E. Vit variant över mörka foton och svart på ljus bakgrund. |
+| Färger | Krämvit grund #FDFBF5, nästan svart #1B1B1B i text och sidfot, cyan #22D3EE och #06B6D4 som accent samt mörk petrol på knappar. |
+| Typografi | DM Sans med mjuka former och medeltunga rubriker. |
+| Bilder | Handskarna och mätproberna i första vyn, Ton, firmabilen, elcentralerna, laddboxen, belysningen och appen. Bevara samtliga original och motiv. |
+| Ton | Direkt du-tilltal, ett personligt vi och tydlig förankring i Örebro och Lindesberg. Behåll kundens formuleringar. |
+| Struktur | Bild med meny och offertväg, tjänstekort, om företaget, smarta hem, tjänsteöversikt, laddbox, ROT och mörk sidfot. Menyn når även alla sex tjänstesidor direkt. |
 
-## SEO-fel jag hittade (rör inte utan ditt ok)
-- `metadataBase` pekar på **dev**.tc-elservice.se. OG-bilder och OG-URL:er hamnar alltså på dev-domänen.
-- Rotavdrag har `og:url` satt till `/om-oss`.
-- Undersidorna saknar `<h1>`: hero-rubriken är en `h2` och texten under är en `p`.
+## Det besökaren kan göra
 
-## Förslag på inriktning (efter ditt ok)
-Samma logga, färger, typsnitt, texter och bilder. Cyan används bara som accent: länkar, fokus, en enda primärknapp och E:et i loggan. En knappstil, ett avståndssystem och färre avdelare. Karusellen tas bort (ett rutnät räcker). Telefonnumret synligt i headern. Allt syns utan JS. Bilderna konverteras till AVIF/WebP i rätt storlek. Formuläret får en no-JS-fallback mot samma API.
+- [Hitta en tjänst](https://tc-elservice.se/vara-tjanster) och gå vidare till [offertformuläret](https://tc-elservice.se/offertforfragan). Bevara förvalet via `?s=`, exempelvis `?s=laddbox`, samt namn, e-post, telefon, tjänst och meddelande.
+- Ringa +46 70-606 96 68, mejla info@tc-elservice.se, öppna Menuettvägen 2 i Lindesberg i Google Maps eller gå till Instagram via sidfoten.
+- [Beräkna ROT](https://tc-elservice.se/rotavdrag) med antal personer, arbetskostnad och materialkostnad och gå vidare till offert.
 
-Ordning: 1) grund (tokens, typografi, knappar, fokus, no-JS) → 2) header och hero → 3) tjänster → 4) text- och bildsektioner → 5) formulär → 6) ROT → 7) footer → 8) bilder och Lighthouse.
+Ingen separat tidsbokning hittades. Underlaget visar tillgängliga funktioner. Besöksstatistik saknas och ingen offert skickades.
+
+## Det som skymmer innehållet
+
+- **Första vyn.** Vid 390 px följs en lång rubrik och två staplade knappar av ett avklippt tjänstekort. Vid 2560 px dominerar fotot och texten blir liten i förhållande till ytan.
+- **Upprepning.** Fyra tjänster i karusellen återkommer längre ned i ett rutnät. Samma tjänst heter både ”Elinstallationer” och ”El- & styrinstallation”. Dubbla presentationer gör sidan längre och sambandet otydligt.
+- **Kontakt.** Offert, kontakt och tjänster konkurrerar i första vyn. Telefonen finns först längst ned. Svart, petrol och cyan växlar mellan knappar för liknande handlingar.
+- **Läsning.** Breda bokstavsmellanrum, återkommande linjer och stora tomrum ger korta länkar och längre stycken ungefär samma visuella vikt.
+- **Tillgänglighet.** [Utan JavaScript](.redesign/nulage/utan-js.png) saknas meny, rubrik och knappar i första mobilvyn. Offertfältens synliga etiketter saknar programmatisk koppling. På startsidan kommer H2 före H1 och flera undersidor saknar H1.
+
+## Gränser och nästa steg
+
+Bevara logga, palett, texter, bilder, funktioner, länkar, URL:er, titlar och metadata. Befintlig avvikelse att besluta om separat är att `og:url` pekar mot dev.tc-elservice.se och att ROT-sidan där anger `/om-oss`. Inga SEO-ändringar ingår.
+
+Efter godkännande börjar vi med sidhuvudet. Behåll loggan och offertvägen, gör telefonen lätt att hitta och ge menyn tydlig tangentbordsfokus. Visa före och efter bredvid varandra innan nästa sektion. Samla senare tjänsterna utan att tappa någon unik text, bild eller länk.
+
+Kontrollera varje steg i alla sex bredder, med tangentbord, utan JavaScript och med reducerad rörelse. Kontrollera även iPhone-kanter, tryckytor, kontrast, bildformat och horisontell skroll. Målet är 100 i alla fyra Lighthouse-kategorier på mobil och dator. Det här är en nulägesanalys och inga slutresultat har mätts.
