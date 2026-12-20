@@ -5,11 +5,11 @@ import { IContactForm } from "@/types/IContactForm";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import toast, { Toaster } from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
 
 const ContactForm = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [sendError, setSendError] = useState(false);
   // Med JS validerar react-hook-form; utan JS tar webbläsaren över.
   const [enhanced, setEnhanced] = useState(false);
 
@@ -52,32 +52,18 @@ const ContactForm = () => {
       message: data.Message,
       messageHtml: generateEmailHTML(data),
     };
+    setSendError(false);
     try {
-      await toast.promise(
-        fetch("/api/contact-form", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
-        }).then((res) => {
-          if (!res.ok) throw new Error(res.statusText);
-          return res;
-        }),
-        {
-          loading: "Skickar meddelande...",
-          success: "Meddelande skickat!",
-          error: "Ett fel uppstod.",
-        },
-        {
-          style: { minWidth: "250px" },
-          position: "bottom-center",
-          className: "!bg-primary !text-background",
-          success: { duration: 8000 },
-        },
-      );
+      const res = await fetch("/api/contact-form", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (!res.ok) throw new Error(res.statusText);
       setFormSubmitted(true);
       setTimeout(() => reset(), 250);
-    } catch (error) {
-      console.log((error as Error).message);
+    } catch {
+      setSendError(true);
     }
   };
 
@@ -97,7 +83,6 @@ const ContactForm = () => {
   if (formSubmitted) {
     return (
       <>
-        <Toaster />
         <div
           role="status"
           className="flex flex-col items-start gap-4 border-t-2 border-accent pt-6"
@@ -120,7 +105,6 @@ const ContactForm = () => {
 
   return (
     <>
-      <Toaster />
       <form
         id="formular"
         action="/api/contact-form"
@@ -264,6 +248,22 @@ const ContactForm = () => {
           <ErrorText id="Message-error" message={errors.Message?.message} />
         </div>
 
+        {sendError && (
+          <p
+            role="alert"
+            className="rounded-md border border-red-700/30 bg-red-50 px-4 py-3 text-sm text-red-800 md:text-base"
+          >
+            Något gick fel och meddelandet skickades inte. Försök igen eller
+            ring oss på{" "}
+            <a
+              className="whitespace-nowrap font-medium underline"
+              href={`tel:${content.company.phone.replace(/[^+\d]/g, "")}`}
+            >
+              {content.company.phone}
+            </a>
+            .
+          </p>
+        )}
         <button
           disabled={isSubmitting}
           type="submit"

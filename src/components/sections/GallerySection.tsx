@@ -46,7 +46,7 @@ const GallerySection = ({
                 <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-primary/5">
                   <LazyImage
                     src={g.src}
-                    alt={g.caption}
+                    alt=""
                     fill
                     sizes="(min-width: 1024px) 310px, (min-width: 640px) 46vw, 72vw"
                     quality={60}
