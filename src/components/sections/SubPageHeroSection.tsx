@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link, { LinkProps } from "next/link";
+import Button from "@/components/buttons/Button";
 import { twMerge } from "tailwind-merge";
 import { keepTogether } from "@/util/typo";
 
@@ -10,10 +12,64 @@ interface Props {
   /** Valfri ingress under rubriken */
   lead?: string;
   image?: string;
+  /** Gör överrubriken till en länk (t.ex. tillbaka till översikten) */
+  titleHref?: string;
+  /** Valfri knapp under ingressen (ljus variant) */
+  cta?: { href: LinkProps["href"]; text: string };
+  /** "light": ljus texthero utan bild (headern visas solid) */
+  variant?: "image" | "light";
   className?: string;
 }
 
-const SubPageHeroSection = ({ title, text, lead, image, className }: Props) => {
+const SubPageHeroSection = ({
+  title,
+  text,
+  lead,
+  image,
+  variant = "image",
+  titleHref,
+  cta,
+  className,
+}: Props) => {
+  if (variant === "light") {
+    return (
+      <section
+        className={twMerge(
+          "section pb-14 pt-[calc(var(--header-h)+env(safe-area-inset-top)+3rem)] md:pb-20 md:pt-[calc(var(--header-h)+env(safe-area-inset-top)+5rem)]",
+          className,
+        )}
+      >
+        <div className="max-page-width flex flex-col gap-4 md:gap-5">
+          <p className="rise eyebrow max-w-2xl text-accent-ink">
+            {titleHref ? (
+              <Link
+                href={titleHref}
+                className="underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink"
+              >
+                {title}
+              </Link>
+            ) : (
+              title
+            )}
+          </p>
+          <h1 className="rise rise-delay h-display max-w-4xl">
+            {keepTogether(text)}
+          </h1>
+          {lead && (
+            <p className="rise rise-delay lead max-w-prose text-primary/75">
+              {lead}
+            </p>
+          )}
+          {cta && (
+            <div className="rise rise-delay mt-2">
+              <Button href={cta.href} text={cta.text} />
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       className={twMerge(

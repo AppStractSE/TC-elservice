@@ -6,6 +6,7 @@ import { ArrowUpRight, Mail, Phone, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { forwardRef } from "react";
+import Button from "@/components/buttons/Button";
 import { mainLinks, serviceLinks } from "./drawerData";
 
 interface Props {
@@ -31,7 +32,7 @@ const Drawer = forwardRef<HTMLDialogElement, Props>(
         onClick={close}
         className="drawer m-0 h-dvh max-h-none w-full max-w-md overflow-y-auto bg-background p-0 text-primary shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
       >
-        <div className="flex min-h-full flex-col gap-10 px-[var(--gutter)] pb-[max(2rem,env(safe-area-inset-bottom))] pt-[env(safe-area-inset-top)]">
+        <div className="flex min-h-full flex-col gap-8 px-[var(--gutter)] pb-[max(2rem,env(safe-area-inset-bottom))] pt-[env(safe-area-inset-top)]">
           <div className="flex h-[var(--header-h)] items-center justify-between">
             <Image
               src="/logo.png"
@@ -51,22 +52,29 @@ const Drawer = forwardRef<HTMLDialogElement, Props>(
           </div>
 
           <nav aria-label="Meny" className="flex flex-col">
-            {mainLinks.map((link) => {
-              const active =
-                link.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={active ? "page" : undefined}
-                  className="flex min-h-12 items-center text-xl font-medium tracking-tight transition-colors hover:text-accent-ink aria-[current=page]:text-accent-ink"
-                >
-                  {keepTogether(link.label)}
-                </Link>
-              );
-            })}
+            {mainLinks
+              .filter((link) => link.href !== "/offertforfragan")
+              .map((link) => {
+                const active =
+                  link.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
+                    className="flex min-h-12 items-center text-xl font-medium tracking-tight transition-colors hover:text-accent-ink aria-[current=page]:text-accent-ink"
+                  >
+                    {keepTogether(link.label)}
+                  </Link>
+                );
+              })}
+            <Button
+              href="/offertforfragan"
+              text="Boka oss"
+              className="mt-5 w-full sm:w-fit"
+            />
           </nav>
 
           <div className="flex flex-col gap-4">

@@ -1,3 +1,4 @@
+import CtaBand from "@/components/sections/CtaBand";
 import ServicesSection from "@/components/sections/ServicesSection";
 import SubPageHeroSection from "@/components/sections/SubPageHeroSection";
 import TwoPaneSection from "@/components/sections/TwoPaneSection";
@@ -93,6 +94,7 @@ export default function Page() {
         text={`Kunden är alltid vår prioritet. Med auktorisation från Elsäkerhetsverket garanterar vi installationer som är både säkra och enligt reglerna. Vi satsar på raka besked, miljövänliga lösningar och resultat du kan lita på. Från Lindesberg når vi ut till närområdet, redo för både små fixar och större utmaningar.`}
       />
       <ServicesSection />
+      <CtaBand />
     </>
   );
 }

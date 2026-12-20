@@ -1,3 +1,4 @@
+import CtaBand from "@/components/sections/CtaBand";
 import GallerySection from "@/components/sections/GallerySection";
 import CenterSection from "@/components/sections/CenterSection";
 import ServicesSection from "@/components/sections/ServicesSection";
@@ -70,6 +71,12 @@ export default async function Page({
         title="Våra tjänster"
         text={service.title}
         lead={service.description}
+        variant="light"
+        titleHref="/vara-tjanster"
+        cta={{
+          href: { pathname: "/offertforfragan", query: { s: service.id } },
+          text: "Jag vill ha en offert",
+        }}
       />
       <TwoPaneSection
         title={service.sellingPointTitle}
@@ -83,7 +90,6 @@ export default async function Page({
             },
           },
           text: "Jag vill ha en offert",
-          primary: true,
         }}
       />
       {(service.id === "belysning" || service.id === "elinstallation") && (
@@ -94,6 +100,7 @@ export default async function Page({
         title="Du vet väl om att du kan nyttja ROT-avdrag hos oss?"
       />
       <ServicesSection />
+      <CtaBand />
     </>
   );
 }

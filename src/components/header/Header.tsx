@@ -23,6 +23,10 @@ const Header = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Tjänstesidorna har en ljus hero: headern visas då alltid solid.
+  const solid =
+    isScrolled || /^\/vara-tjanster\/[^/]+/.test(pathname ?? "");
+
   useEffect(() => {
     dialogRef.current?.close();
     offerRef.current?.close();
@@ -32,7 +36,7 @@ const Header = () => {
 
   const linkBase =
     "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors duration-200";
-  const linkTone = isScrolled
+  const linkTone = solid
     ? "text-primary hover:text-accent-ink"
     : "text-background hover:text-accent";
 
@@ -41,7 +45,7 @@ const Header = () => {
       <header
         className={twMerge(
           "fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow,color] duration-300 ease-out",
-          isScrolled
+          solid
             ? "bg-background/90 shadow-[0_1px_0_rgb(0_0_0/0.06)] supports-[backdrop-filter]:bg-background/80 supports-[backdrop-filter]:backdrop-blur-lg"
             : "on-dark bg-gradient-to-b from-black/40 to-transparent",
         )}
@@ -60,7 +64,7 @@ const Header = () => {
               }}
               className={twMerge(
                 "-ml-2.5 inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors",
-                isScrolled
+                solid
                   ? "text-primary hover:bg-primary/5"
                   : "text-background hover:bg-white/10",
               )}
@@ -80,7 +84,7 @@ const Header = () => {
                 loading="eager"
                 className={twMerge(
                   "h-auto w-[116px] transition-opacity duration-300 md:w-[144px]",
-                  isScrolled ? "opacity-0" : "opacity-100",
+                  solid ? "opacity-0" : "opacity-100",
                 )}
               />
               <Image
@@ -91,7 +95,7 @@ const Header = () => {
                 loading="eager"
                 className={twMerge(
                   "absolute left-0 h-auto w-[116px] transition-opacity duration-300 md:w-[144px]",
-                  isScrolled ? "opacity-100" : "opacity-0",
+                  solid ? "opacity-100" : "opacity-0",
                 )}
               />
             </Link>
