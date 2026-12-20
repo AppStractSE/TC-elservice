@@ -1,4 +1,5 @@
 "use client";
+import { keepTogether } from "@/util/typo";
 import { content } from "@/data/content";
 import { socials } from "@/data/socials";
 import { ArrowUpRight, Mail, Phone, X } from "lucide-react";
@@ -62,7 +63,7 @@ const Drawer = forwardRef<HTMLDialogElement, Props>(
                   aria-current={active ? "page" : undefined}
                   className="flex min-h-12 items-center text-xl font-medium tracking-tight transition-colors hover:text-accent-ink aria-[current=page]:text-accent-ink"
                 >
-                  {link.label}
+                  {keepTogether(link.label)}
                 </Link>
               );
             })}

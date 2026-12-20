@@ -26,7 +26,7 @@ const RotavdragSection = () => {
       <div className="max-page-width grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="flex flex-col gap-12 md:gap-16 lg:col-span-7">
           <div className="flex flex-col gap-5 md:gap-6">
-            <h2 className="h-section">Vad innebär ROT-avdraget?</h2>
+            <h2 className="h-section">{"Vad innebär ROT\u2011avdraget?"}</h2>
             <p className="max-w-prose whitespace-pre-line text-primary/80">
               {`Med ROT-avdraget kan du få upp till 50 000 kronor i skattereduktion per person och år. Det innebär att du endast behöver betala 70% av arbetskostnaden när du anlitar någon för renoverings- och hantverkstjänster i ditt hem eller fritidshus. \n\nOm du exempelvis har en arbetskostnad på 100 000 kronor kan du få en skattereduktion på 30 000 kronor, vilket sänker din faktiska kostnad till 70 000 kronor. Är ni flera personer i hushållet kan ni tillsammans utnyttja era individuella ROT-avdrag, men den totala skattereduktionen kan aldrig överstiga 30% av arbetskostnaden.\n\nVill du veta exakt hur mycket du kan spara? Testa vår ROT-kalkylator här nedanför och få svaret direkt!`}
             </p>

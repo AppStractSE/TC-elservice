@@ -16,7 +16,7 @@ const mainLinks: DrawerLink[] = [
     href: "/vara-tjanster",
     label: "Våra tjänster",
   },
-  { href: "/rotavdrag", label: "Rotavdrag" },
+  { href: "/rotavdrag", label: "ROT-avdrag" },
   { href: "/offertforfragan", label: "Offertförfrågan" },
 ];
 

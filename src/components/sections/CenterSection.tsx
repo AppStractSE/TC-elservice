@@ -1,5 +1,6 @@
 import Button from "@/components/buttons/Button";
 import { twMerge } from "tailwind-merge";
+import { keepTogether } from "@/util/typo";
 
 interface Props {
   title: string;
@@ -24,7 +25,7 @@ const CenterSection = ({ title, text, button, stats, className }: Props) => {
     >
       <div className="max-page-width grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="flex flex-col items-start gap-5 lg:col-span-7">
-          <h2 className="h-section max-w-2xl">{title}</h2>
+          <h2 className="h-section max-w-2xl">{keepTogether(title)}</h2>
           <p className="max-w-prose whitespace-pre-line text-background/80">
             {text}
           </p>

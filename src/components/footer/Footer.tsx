@@ -1,3 +1,4 @@
+import { keepTogether } from "@/util/typo";
 import { content } from "@/data/content";
 import { socials } from "@/data/socials";
 import { ArrowUpRight } from "lucide-react";
@@ -8,7 +9,7 @@ const Footer = () => {
   const footerlinks = [
     { name: "Om TC Elservice", href: "/om-oss" },
     { name: "Våra tjänster", href: "/vara-tjanster" },
-    { name: "Räkna ut rotavdrag", href: "/rotavdrag" },
+    { name: "Räkna ut ROT-avdrag", href: "/rotavdrag" },
     { name: "Offertförfrågan", href: "/offertforfragan" },
   ];
   const currentYear = new Date().getFullYear();
@@ -65,7 +66,7 @@ const Footer = () => {
               {footerlinks.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className={link}>
-                    {l.name}
+                    {keepTogether(l.name)}
                   </Link>
                 </li>
               ))}

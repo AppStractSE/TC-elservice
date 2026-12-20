@@ -3,9 +3,12 @@ import { LinkProps } from "next/link";
 import { twMerge } from "tailwind-merge";
 import Button from "../buttons/Button";
 import { imageRatio } from "@/util/imageRatio";
+import { keepTogether } from "@/util/typo";
 
 interface Props {
   image?: string;
+  /** Beskrivande alt-text när bilden har innehåll (tom = dekorativ) */
+  imageAlt?: string;
   imageClasses?: string;
   title: string;
   text: string;
@@ -25,13 +28,14 @@ const TwoPaneSection = ({
   rtl,
   button,
   imageClasses,
+  imageAlt = "",
   className,
 }: Props) => {
   return (
     <section className={twMerge("section", className)}>
       <div className="max-page-width grid grid-cols-1 items-center gap-10 md:gap-12 lg:grid-cols-2 lg:gap-20 xl:gap-28">
         <div className="flex flex-col gap-5 md:gap-6">
-          <h2 className="h-section">{title}</h2>
+          <h2 className="h-section">{keepTogether(title)}</h2>
           <p className="max-w-prose whitespace-pre-line text-primary/80">
             {text}
           </p>
@@ -55,7 +59,7 @@ const TwoPaneSection = ({
           >
             <LazyImage
               src={image}
-              alt=""
+              alt={imageAlt}
               fill
               sizes="(min-width: 1360px) 620px, (min-width: 1024px) 46vw, 100vw"
               quality={65}

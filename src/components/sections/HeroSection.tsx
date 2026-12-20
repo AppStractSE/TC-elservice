@@ -6,7 +6,7 @@ const HeroSection = () => {
     <section className="on-dark relative isolate flex min-h-[88svh] items-end overflow-hidden bg-primary text-background md:min-h-[min(100svh,60rem)] md:items-center">
       <Image
         src="/tc-elservice-vindkraft.webp"
-        alt=""
+        alt="TC Elservice firmabil vid vindkraftverk i skogen"
         fill
         priority
         fetchPriority="high"

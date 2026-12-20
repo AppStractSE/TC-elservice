@@ -1,3 +1,4 @@
+import { electricianJsonLd } from "@/util/structuredData";
 import Footer from "@/components/footer/Footer";
 import Header from "@/components/header/Header";
 import { DMSans } from "@/util/fonts";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     siteName: "TC Elservice",
     images: [
       {
-        url: "/hero-image.webp",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "TC Elservice - Vi har lösningen",
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     title: "TC Elservice",
     images: [
       {
-        url: "/hero-image.webp",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "TC Elservice - Vi har lösningen",
@@ -62,6 +63,10 @@ export default async function RootLayout({
         suppressHydrationWarning
         className="bg-background font-sans text-primary antialiased"
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(electricianJsonLd) }}
+        />
         <a href="#innehall" className="skip-link">
           Hoppa till innehållet
         </a>

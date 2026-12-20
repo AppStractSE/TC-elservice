@@ -2,59 +2,59 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tc-elservice.se/</loc>
-    <lastmod>2025-03-31</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <priority>1.00</priority>
   </url>
   <url>
     <loc>https://tc-elservice.se/vara-tjanster</loc>
-    <lastmod>2025-03-31</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://tc-elservice.se/om-oss</loc>
-    <lastmod>2025-03-31</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://tc-elservice.se/offertforfragan</loc>
-    <lastmod>2025-03-31</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tc-elservice.se/rotavdrag</loc>
-    <lastmod>2025-03-31</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.70</priority>
   </url>
 
   <!-- Undersidor till "Våra tjänster" -->
   <url>
     <loc>https://tc-elservice.se/vara-tjanster/service</loc>
-    <lastmod>2025-03-31</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://tc-elservice.se/vara-tjanster/elinstallation</loc>
-    <lastmod>2025-03-31</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://tc-elservice.se/vara-tjanster/laddbox</loc>
-    <lastmod>2025-03-31</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://tc-elservice.se/vara-tjanster/nybyggnation</loc>
-    <lastmod>2025-03-31</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://tc-elservice.se/vara-tjanster/belysning</loc>
-    <lastmod>2025-03-31</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://tc-elservice.se/vara-tjanster/natverksinstallation</loc>
-    <lastmod>2025-03-31</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.70</priority>
   </url>
 </urlset>

@@ -1,3 +1,4 @@
+import GallerySection from "@/components/sections/GallerySection";
 import CenterSection from "@/components/sections/CenterSection";
 import ServicesSection from "@/components/sections/ServicesSection";
 import SubPageHeroSection from "@/components/sections/SubPageHeroSection";
@@ -16,9 +17,10 @@ export async function generateMetadata({ params }: any) {
   const param = await params;
   const service = content.services.find((service) => service.id === param.id);
   if (!service) redirect("/404");
-  const imageSize = service.id === "laddbox"
-    ? { width: 1536, height: 1024 }
-    : { width: 1200, height: 630 };
+  const imageSize =
+    service.id === "laddbox"
+      ? { width: 1536, height: 1024 }
+      : { width: 1200, height: 630 };
   return {
     title: service.title,
     description: service.description,
@@ -84,6 +86,9 @@ export default async function Page({
           primary: true,
         }}
       />
+      {(service.id === "belysning" || service.id === "elinstallation") && (
+        <GallerySection service={service.id} title="Exempel från våra jobb" />
+      )}
       <CenterSection
         {...rotBand}
         title="Du vet väl om att du kan nyttja ROT-avdrag hos oss?"

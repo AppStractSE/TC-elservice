@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
+import { keepTogether } from "@/util/typo";
 
 interface Props {
   /** Liten överrubrik */
@@ -36,7 +37,9 @@ const SubPageHeroSection = ({ title, text, lead, image, className }: Props) => {
       />
       <div className="max-page-width flex flex-col gap-4 pb-12 pt-32 md:gap-5 md:pb-20">
         <p className="rise eyebrow max-w-2xl text-accent">{title}</p>
-        <h1 className="rise rise-delay h-display max-w-4xl">{text}</h1>
+        <h1 className="rise rise-delay h-display max-w-4xl">
+          {keepTogether(text)}
+        </h1>
         {lead && (
           <p className="rise rise-delay lead max-w-prose text-background/85">
             {lead}

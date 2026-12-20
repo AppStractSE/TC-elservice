@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     siteName: "TC Elservice",
     images: [
       {
-        url: "/image006.webp",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "TC Elservice | Rotavdrag",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: "TC Elservice",
     images: [
       {
-        url: "/image006.webp",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "TC Elservice - Rotavdrag",
@@ -42,7 +42,7 @@ export default function Page() {
   return (
     <>
       <SubPageHeroSection
-        title="Rotavdrag"
+        title="ROT-avdrag"
         text="Räkna ut ROT-avdrag här"
         image="/hero-image005.webp"
       />

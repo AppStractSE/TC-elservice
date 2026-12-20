@@ -3,12 +3,16 @@ import ContactSection from "@/components/sections/ContactSection";
 import HeroSection from "@/components/sections/HeroSection";
 import ServicesSection from "@/components/sections/ServicesSection";
 import TwoPaneSection from "@/components/sections/TwoPaneSection";
+import TrustSection from "@/components/sections/TrustSection";
+import ReviewsSection from "@/components/sections/ReviewsSection";
+import GallerySection from "@/components/sections/GallerySection";
 import { rotBand } from "@/data/rot";
 
 export default function Home() {
   return (
     <>
       <HeroSection />
+      <TrustSection />
       <ServicesSection />
       <TwoPaneSection
         rtl
@@ -17,9 +21,11 @@ export default function Home() {
           text: "Läs mer om oss",
         }}
         image="/ton-elskap.png"
+        imageAlt="Ton från TC Elservice arbetar vid ett elskåp med en bärbar dator"
         title="Vilka är vi?"
         text={`Vi är ett litet företag med stora ambitioner, grundat 2024 av Kiattisak "Ton" Chokla – en auktoriserad elektriker med över 10 års erfarenhet. Från Lindesberg levererar vi smarta och säkra el- och automationslösningar för hem och företag. Service är vår styrka, men vi fixar allt från nybyggnation till ROT-projekt.\n\nVarmt välkomna till TC Elservice!`}
       />
+      <GallerySection />
       <TwoPaneSection
         button={{
           href: "/vara-tjanster/belysning",
@@ -40,6 +46,7 @@ export default function Home() {
         title="Nyfiken på laddbox?"
         text={`Planera och övervaka din laddning för att alltid ha tillräckligt med ström när du behöver det. Den hjälper också till att minimera din elräkning genom att ladda när elpriset är lägst.\n\nEn installation av en elbilsladdare är enkel och snabb. Du kan ansluta laddboxen till din elmätare och ställa in ditt laddningsschema med hjälp av den intuitiva appen.`}
       />
+      <ReviewsSection />
       <ContactSection />
     </>
   );

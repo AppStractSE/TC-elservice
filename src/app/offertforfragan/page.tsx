@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     siteName: "TC Elservice",
     images: [
       {
-        url: "/hero-image.webp",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "TC Elservice | Offertförfrågan",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "TC Elservice",
     images: [
       {
-        url: "/hero-image.webp",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "TC Elservice - Offertförfrågan",
@@ -44,6 +44,7 @@ export default function Page() {
         title="Offertförfrågan"
         text="Få en offert redan idag"
         image="/hero-image003.webp"
+        className="min-h-[17rem] md:min-h-[22rem]"
       />
       <ContactSection />
     </>
