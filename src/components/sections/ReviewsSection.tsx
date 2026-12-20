@@ -18,7 +18,7 @@ export default function ReviewsSection() {
         <h2 id="omdomen" className="h-section">
           Vad säger våra kunder?
         </h2>
-        <ul className="-mx-[var(--gutter)] mt-6 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto px-[var(--gutter)] py-2 [scrollbar-width:thin] md:mx-0 md:mt-9 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 lg:gap-8">
+        <ul className="relative -mx-[var(--gutter)] mt-6 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto px-[var(--gutter)] py-2 [scrollbar-width:thin] [&:has(:focus-visible)_li:not(:focus-within)]:snap-align-none md:mx-0 md:mt-9 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 lg:gap-8">
           {items.map(({ name, rating, source, quote, month: published }) => (
             <li key={source} className="w-[88%] shrink-0 snap-start md:w-auto">
               <a
