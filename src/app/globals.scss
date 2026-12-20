@@ -2,87 +2,197 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Varumärkets färger sätts direkt i CSS (tidigare via JS efter laddning). */
 :root {
-  --primary-color: 27 27 27;
-  --secondary-color: 53 53 53;
-  --background-color: 255 255 255;
-  --foreground-color: 23 23 23;
-  --accent-color: 34 211 238;
+  --primary-color: 27 27 27; /* #1B1B1B */
+  --secondary-color: 53 53 53; /* #353535 */
+  --background-color: 255 255 255; /* tidigare #FDFBF5 */
+  --foreground-color: 23 23 23; /* #171717 */
+  --accent-color: 34 211 238; /* #22D3EE – loggans cyan */
+  --accent-ink-color: 14 116 144; /* #0E7490 – cyan för text/fokus */
   --max-page-width: 1320px;
-  --border-radius-button: 4px;
-  --border-radius-general: 0.5rem;
+
+  /* Avståndssystem */
+  --gutter: max(
+    clamp(1.25rem, 4vw, 3rem),
+    env(safe-area-inset-left),
+    env(safe-area-inset-right)
+  );
+  --section-y: clamp(4rem, 3rem + 5vw, 8rem);
+  --header-h: 4.5rem;
+
+  color-scheme: light;
 }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  scroll-behavior: smooth;
-  font-size: 18px;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-size: 1rem; /* 16px */
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.0625rem; /* 17px */
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(var(--accent-color) / 0.35);
+  }
+
+  /* Tydlig, konsekvent fokusmarkering för tangentbord */
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent-ink-color));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: rgb(var(--accent-color));
+  }
 }
 
-body::-webkit-scrollbar {
-  display: none;
+@layer components {
+  .max-page-width {
+    width: 100%;
+    max-width: calc(var(--max-page-width) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .section {
+    padding-block: var(--section-y);
+  }
+
+  /* Två sektioner i rad delar på ett mellanrum, inga dubbla luckor */
+  .section + .section {
+    padding-top: 0;
+  }
+
+  .eyebrow {
+    @apply text-sm font-medium md:text-base;
+  }
+
+  .h-display {
+    font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  }
+
+  .h-section {
+    font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.375rem);
+  }
+
+  .lead {
+    @apply text-base md:text-lg;
+    line-height: 1.6;
+  }
+
+  .skip-link {
+    @apply absolute left-4 top-4 z-[100] -translate-y-24 rounded-full bg-primary px-5 py-3 text-background;
+    &:focus {
+      @apply translate-y-0;
+    }
+  }
 }
 
-.max-page-width {
-  max-width: var(--max-page-width);
-  @apply mx-auto container;
-}
-
-.max-hero-width {
-  max-width: calc(var(--max-page-width) + 100px);
-  @apply mx-auto;
-}
-
-@keyframes fadeIn {
-  0% {
+/* Mjuk entré för hero-innehåll. Ren CSS: syns även utan JS. */
+@keyframes rise {
+  from {
     opacity: 0;
-    visibility: hidden;
-    transform: translateY(1rem);
+    transform: translateY(0.75rem);
   }
-
-  100% {
+  to {
     opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
-section:not(:first-of-type) {
-  animation: fadeIn 1s;
-  animation-fill-mode: both;
-}
-
-@for $i from 1 through 50 {
-  section:nth-of-type(#{$i}) {
-    animation-delay: $i * 0.25s;
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .rise-delay {
+    animation-delay: 0.12s;
   }
 }
 
-::-webkit-slider-thumb {
-  border: 1px solid rgba(0, 0, 0, .45);
-  cursor: grab;
-
-  &:active {
-    cursor: grabbing;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-::-moz-range-thumb {
-  cursor: grab;
+/* Meny (native dialog) */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
 
-  &:active {
-    cursor: grabbing;
+@keyframes drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
   }
 }
 
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawer[open] {
+    animation: drawer-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .drawer[open]::backdrop,
+  .offer-dialog[open]::backdrop {
+    animation: fade-in 0.35s ease-out;
+  }
+  .offer-dialog[open] {
+    animation: rise 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* ROT-kalkylatorns reglage */
 .thumb-slider {
   &::-webkit-slider-thumb {
-    @apply h-6 w-6 appearance-none rounded-full bg-background border shadow-md transition-all hover:scale-110;
+    @apply h-7 w-7 cursor-grab appearance-none rounded-full border border-primary/40 bg-background shadow-md transition-transform hover:scale-110 active:cursor-grabbing;
   }
 
   &::-moz-range-thumb {
-    @apply h-6 w-6 rounded-full bg-background border;
+    @apply h-7 w-7 cursor-grab rounded-full border border-primary/40 bg-background shadow-md active:cursor-grabbing;
   }
 }
-
-// @apply [&::-moz-range-thumb]: border [&::-moz-range-thumb]:h-6 [&::-moz-range-thumb]:w-6 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-background [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:bg-background [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:transition-all [&::-webkit-slider-thumb]:hover:scale-110 #{important};

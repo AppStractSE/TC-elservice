@@ -4,10 +4,12 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Rotavdrag",
+  description:
+    "Med ROT-avdraget kan du få upp till 50 000 kronor i skattereduktion per person och år. Räkna ut ditt ROT-avdrag här.",
   openGraph: {
     title: "TC Elservice | Rotavdrag",
     description: "Välkommen till TC Elservice",
-    url: "/om-oss",
+    url: "/rotavdrag",
     siteName: "TC Elservice",
     images: [
       {

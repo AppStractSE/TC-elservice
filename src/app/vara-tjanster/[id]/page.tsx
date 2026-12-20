@@ -3,6 +3,7 @@ import ServicesSection from "@/components/sections/ServicesSection";
 import SubPageHeroSection from "@/components/sections/SubPageHeroSection";
 import TwoPaneSection from "@/components/sections/TwoPaneSection";
 import { content } from "@/data/content";
+import { rotBand } from "@/data/rot";
 import { redirect } from "next/navigation";
 export async function generateStaticParams() {
   return content.services.map((service) => ({
@@ -13,12 +14,14 @@ export async function generateStaticParams() {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function generateMetadata({ params }: any) {
   const param = await params;
-  const service = content.services.find(
-    (service) => service.id === param.id,
-  );
+  const service = content.services.find((service) => service.id === param.id);
   if (!service) redirect("/404");
+  const imageSize = service.id === "laddbox"
+    ? { width: 1536, height: 1024 }
+    : { width: 1200, height: 630 };
   return {
     title: service.title,
+    description: service.description,
     openGraph: {
       title: `TC Elservice | ${service.title}`,
       description: service.description,
@@ -26,9 +29,8 @@ export async function generateMetadata({ params }: any) {
       siteName: "TC Elservice",
       images: [
         {
-          url: `/${service.image}`,
-          width: 1200,
-          height: 630,
+          url: service.image,
+          ...imageSize,
           alt: `TC Elservice | ${service.title}`,
         },
       ],
@@ -41,9 +43,8 @@ export async function generateMetadata({ params }: any) {
       title: "TC Elservice",
       images: [
         {
-          url: `/${service.image}`,
-          width: 1200,
-          height: 630,
+          url: service.image,
+          ...imageSize,
           alt: `TC Elservice | ${service.title}`,
         },
       ],
@@ -63,9 +64,12 @@ export default async function Page({
 
   return (
     <>
-      <SubPageHeroSection title={service.description} text={service.title} />
+      <SubPageHeroSection
+        title="Våra tjänster"
+        text={service.title}
+        lead={service.description}
+      />
       <TwoPaneSection
-        className="border-b border-gray-300"
         title={service.sellingPointTitle}
         text={service.sellingPointDesc}
         image={service.image}
@@ -77,18 +81,14 @@ export default async function Page({
             },
           },
           text: "Jag vill ha en offert",
+          primary: true,
         }}
       />
-      <ServicesSection className="border-b border-gray-300" />
       <CenterSection
-        button={{
-          href: "/rotavdrag",
-          text: "Räkna ut ROT-avdrag",
-        }}
-        className="border-b border-gray-300"
+        {...rotBand}
         title="Du vet väl om att du kan nyttja ROT-avdrag hos oss?"
-        text={`Planera och utnyttja rotavdraget för att minska kostnaderna för dina elinstallationer vid renovering eller nybyggnation. Våra lösningar säkerställer ett effektivt utförande, där du enkelt kan dra nytta av skatteavdraget för ett ekonomiskt resultat.`}
       />
+      <ServicesSection />
     </>
   );
 }

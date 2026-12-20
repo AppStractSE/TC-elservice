@@ -1,46 +1,47 @@
-"use client";
-
-import useMounted from "@/hooks/useMounted";
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
 interface Props {
+  /** Liten överrubrik */
   title: string;
+  /** Sidans huvudrubrik (h1) */
   text?: string;
+  /** Valfri ingress under rubriken */
+  lead?: string;
   image?: string;
   className?: string;
 }
 
-const SubPageHeroSection = ({ title, text, image, className }: Props) => {
-  const isMounted = useMounted(250);
+const SubPageHeroSection = ({ title, text, lead, image, className }: Props) => {
   return (
     <section
       className={twMerge(
+        "on-dark relative isolate flex min-h-[26rem] items-end overflow-hidden bg-primary text-background md:min-h-[min(62svh,40rem)]",
         className,
-        "relative flex min-h-[50vh] items-end justify-start py-12 md:min-h-[75vh] md:py-24",
       )}
     >
       <Image
         priority
-        quality={100}
+        fetchPriority="high"
         fill
-        alt={title}
+        alt=""
+        sizes="100vw"
+        quality={70}
         src={image ?? "/hero-image.webp"}
-        className="object-cover object-center"
+        className="-z-20 object-cover object-center"
       />
-      <div className="absolute inset-0 bg-primary/50"></div>
       <div
-        className={twMerge(
-          "max-page-width relative flex flex-col gap-8 px-4 text-background transition-all duration-500 ease-in-out",
-          isMounted ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/45 to-black/25"
+      />
+      <div className="max-page-width flex flex-col gap-4 pb-12 pt-32 md:gap-5 md:pb-20">
+        <p className="rise eyebrow max-w-2xl text-accent">{title}</p>
+        <h1 className="rise rise-delay h-display max-w-4xl">{text}</h1>
+        {lead && (
+          <p className="rise rise-delay lead max-w-prose text-background/85">
+            {lead}
+          </p>
         )}
-      >
-        <h2 className="text-balance text-lg font-medium md:text-xl lg:w-1/2">
-          {title}
-        </h2>
-        <p className="text-4xl font-medium tracking-wide md:text-5xl lg:w-1/2">
-          {text}
-        </p>
       </div>
     </section>
   );

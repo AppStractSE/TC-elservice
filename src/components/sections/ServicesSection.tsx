@@ -1,77 +1,65 @@
-"use client";
-
 import { content } from "@/data/content";
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
+import LazyImage from "@/components/images/LazyImage";
 import Link from "next/link";
-import { useState } from "react";
+import { twMerge } from "tailwind-merge";
 
 interface Props {
   className?: string;
 }
 
 const ServicesSection = ({ className }: Props) => {
-  const servicesPerLoad = 3;
-  const [visibleCount, setVisibleCount] = useState(servicesPerLoad);
-
-  const LoadMore = () => {
-    setVisibleCount((prev) => prev + servicesPerLoad);
-  };
-
   return (
-    <section className={className}>
-      <div className="max-page-width flex flex-col items-center gap-4 px-4 py-12 md:gap-8 md:py-24">
-        <h2 className="text-balance text-center text-3xl font-medium tracking-wide sm:text-4xl md:text-5xl">
-          Allt för ström & ljus
-        </h2>
-        <p className="max-w-3xl text-balance text-center text-lg leading-loose tracking-wider md:text-xl">
-          Smarta och säkra el-lösningar anpassade för alla behov – från hem och
-          företag till industri och offentliga miljöer. Med vår expertis får du
-          trygg och effektiv elservice, oavsett projektets storlek.
-        </p>
-        <div className="mt-4 grid w-full grid-cols-1 gap-x-4 gap-y-12 md:mt-12 md:grid-cols-2 md:gap-x-8 lg:grid-cols-3">
-          {content.services.slice(0, visibleCount).map((service, index) => (
-            <div key={index} className="flex flex-col gap-6">
-              <div className="relative aspect-[2/1] md:aspect-[1.75/1]">
-                <Image
-                  priority
-                  quality={100}
-                  fill
-                  src={service.image}
-                  alt="Service image"
-                  className="h-full w-full rounded-lg object-cover object-center"
-                />
-              </div>
-              <div className="mb-auto flex flex-col gap-2">
-                <h3 className="text-balance text-xl font-medium">
-                  {service.title}
-                </h3>
-                <p className="text-base md:pr-4 md:text-lg">
-                  {service.description}
-                </p>
-              </div>
+    <section
+      aria-labelledby="tjanster-rubrik"
+      className={twMerge("section", className)}
+    >
+      <div className="max-page-width flex flex-col gap-12 md:gap-16">
+        <div className="flex max-w-3xl flex-col gap-5">
+          <h2 id="tjanster-rubrik" className="h-section">
+            Allt för ström & ljus
+          </h2>
+          <p className="lead max-w-prose text-primary/80">
+            Smarta och säkra el-lösningar anpassade för alla behov – från hem
+            och företag till industri och offentliga miljöer. Med vår expertis
+            får du trygg och effektiv elservice, oavsett projektets storlek.
+          </p>
+        </div>
+        <ul className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-8">
+          {content.services.map((service) => (
+            <li key={service.id}>
               <Link
                 href={`/vara-tjanster/${service.id}`}
-                className="flex w-fit items-center gap-2 transition-all duration-200 ease-in-out hover:gap-3 hover:text-cyan-500"
+                className="group flex h-full flex-row items-start gap-4 rounded-lg sm:flex-col sm:items-stretch sm:gap-5"
               >
-                <ArrowRight size={18} />
-                <p className="text-base font-medium underline underline-offset-4">
-                  Läs mer
-                </p>
+                <div className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-md bg-primary/5 sm:aspect-[3/2] sm:w-auto sm:rounded-lg">
+                  <LazyImage
+                    fill
+                    src={service.image}
+                    alt=""
+                    sizes="(min-width: 1024px) 420px, (min-width: 640px) 46vw, 112px"
+                    quality={60}
+                    className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col gap-1.5 self-stretch sm:gap-2">
+                  <h3 className="text-base sm:text-lg md:text-xl">{service.title}</h3>
+                  <p className="text-sm text-primary/75 sm:text-base">
+                    {service.description}
+                  </p>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-1 text-sm font-medium sm:pt-2 sm:text-base underline decoration-primary/30 underline-offset-[6px] transition-colors group-hover:text-accent-ink group-hover:decoration-accent-ink">
+                    Läs mer
+                    <ArrowRight
+                      aria-hidden
+                      size={18}
+                      className="transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+                    />
+                  </span>
+                </div>
               </Link>
-            </div>
+            </li>
           ))}
-        </div>
-        {visibleCount < content.services.length && (
-          <div className="mt-12 flex justify-center">
-            <button
-              onClick={LoadMore}
-              className="flex w-fit items-center justify-center rounded-full bg-cyan-900 px-6 py-2.5 text-base text-background transition-all duration-300 ease-in-out hover:bg-cyan-800"
-            >
-              Visa fler
-            </button>
-          </div>
-        )}
+        </ul>
       </div>
     </section>
   );

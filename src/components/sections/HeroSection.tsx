@@ -1,50 +1,45 @@
-"use client";
-
-import useMounted from "@/hooks/useMounted";
-import { ArrowRight } from "lucide-react";
-import { twMerge } from "tailwind-merge";
+import Image from "next/image";
 import Button from "../buttons/Button";
 
-interface Props {
-  className?: string;
-}
-
-const HeroSection = ({ className }: Props) => {
-  const isMounted = useMounted();
+const HeroSection = () => {
   return (
-    <section className={className}>
-      <div className="relative flex min-h-[80vh] flex-col justify-center md:min-h-screen">
-        <div className="absolute inset-0 bg-black/50"></div>
-        <div className="max-page-width relative z-10 w-full px-4 py-12 lg:gap-8 lg:py-24 xl:py-32">
-          <div
-            className={twMerge(
-              "flex flex-col gap-4 transition-all duration-500 ease-in-out md:w-3/4 lg:w-2/3",
-              isMounted
-                ? "translate-y-0 opacity-100"
-                : "translate-y-8 opacity-0",
-            )}
-          >
-            <h2 className="whitespace-pre-line text-lg font-medium text-background sm:text-balance">
-              Elektriker i Örebro & Lindesberg
-            </h2>
-            <h1 className="whitespace-pre-line text-balance text-2xl font-medium text-background md:text-4xl">
-              Vi fixar allt från små reparationer till stora elprojekt med
-              kvalitet och snabb service - vi har lösningen!
-            </h1>
-            <div className="mt-12 flex flex-wrap items-center gap-4">
-              <Button
-                href="/offertforfragan"
-                text="Kom i kontakt med oss"
-                className="min-w-fit bg-cyan-950 px-8 text-white hover:bg-cyan-900 md:text-lg"
-                icon={<ArrowRight size={20} />}
-              />
-              <Button
-                href="/vara-tjanster"
-                text="Se våra tjänster"
-                className="min-w-fit bg-cyan-500 px-8 text-primary hover:bg-cyan-400 md:text-lg"
-                icon={<ArrowRight size={20} />}
-              />
-            </div>
+    <section className="on-dark relative isolate flex min-h-[88svh] items-end overflow-hidden bg-primary text-background md:min-h-[min(100svh,60rem)] md:items-center">
+      <Image
+        src="/tc-elservice-vindkraft.webp"
+        alt=""
+        fill
+        priority
+        fetchPriority="high"
+        sizes="100vw"
+        quality={85}
+        className="-z-20 object-cover object-[96%_bottom] max-md:!h-[min(105vw,52svh)] md:object-[90%_bottom]"
+      />
+      {/* Toning för läsbarhet: tyngst bakom texten, bilden får andas till höger */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-transparent to-black/50 max-md:h-[min(105vw,52svh)] max-md:via-[15%] md:bg-gradient-to-r md:from-black/75 md:via-black/45 md:to-black/10"
+      />
+      <div className="max-page-width pb-14 pt-[min(105vw,52svh)] md:py-32">
+        <div className="flex max-w-[48rem] flex-col gap-5 md:gap-6">
+          <p className="rise eyebrow text-accent">
+            Elektriker i Örebro & Lindesberg
+          </p>
+          <h1 className="rise rise-delay text-[clamp(1.875rem,1.2rem+1.9vw,2.875rem)]">
+            Vi fixar allt från små reparationer till stora elprojekt med
+            kvalitet och snabb service{"\u00a0"}– vi har lösningen!
+          </h1>
+          <div className="rise rise-delay mt-4 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">
+            <Button
+              href="/offertforfragan"
+              text="Kom i kontakt med oss"
+              className="w-full min-[420px]:w-fit"
+            />
+            <Button
+              href="/vara-tjanster"
+              text="Se våra tjänster"
+              variant="outline-light"
+              className="w-full min-[420px]:w-fit"
+            />
           </div>
         </div>
       </div>

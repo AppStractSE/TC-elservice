@@ -1,8 +1,7 @@
 "use client";
 import Range from "@/components/rotavdrag/Range";
-import Link from "next/link";
+import Button from "@/components/buttons/Button";
 import { useState } from "react";
-import { twMerge } from "tailwind-merge";
 
 const RotavdragSection = () => {
   const [numPersons, setNumPersons] = useState(1);
@@ -19,22 +18,20 @@ const RotavdragSection = () => {
   const totalSavings = actualRot;
 
   const formatCurrency = (value: string | number) => {
-    return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
   };
 
   return (
-    <section>
-      <div className="max-page-width flex flex-col gap-12 px-4 py-12 md:flex-row md:gap-16 md:py-24 lg:gap-32">
-        <div className={twMerge("flex basis-8/12 flex-col gap-12 md:gap-24")}>
-          <div className="flex flex-col gap-6 md:gap-8">
-            <h3 className="text-3xl font-medium tracking-wide md:text-4xl lg:text-5xl">
-              Vad innebär ROT-avdraget?
-            </h3>
-            <p className="whitespace-pre-line text-base md:text-lg">
+    <section className="section">
+      <div className="max-page-width grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="flex flex-col gap-12 md:gap-16 lg:col-span-7">
+          <div className="flex flex-col gap-5 md:gap-6">
+            <h2 className="h-section">Vad innebär ROT-avdraget?</h2>
+            <p className="max-w-prose whitespace-pre-line text-primary/80">
               {`Med ROT-avdraget kan du få upp till 50 000 kronor i skattereduktion per person och år. Det innebär att du endast behöver betala 70% av arbetskostnaden när du anlitar någon för renoverings- och hantverkstjänster i ditt hem eller fritidshus. \n\nOm du exempelvis har en arbetskostnad på 100 000 kronor kan du få en skattereduktion på 30 000 kronor, vilket sänker din faktiska kostnad till 70 000 kronor. Är ni flera personer i hushållet kan ni tillsammans utnyttja era individuella ROT-avdrag, men den totala skattereduktionen kan aldrig överstiga 30% av arbetskostnaden.\n\nVill du veta exakt hur mycket du kan spara? Testa vår ROT-kalkylator här nedanför och få svaret direkt!`}
             </p>
           </div>
-          <div className="flex flex-col gap-12 md:gap-16">
+          <div className="flex flex-col gap-8">
             <Range
               title="Personer"
               description="Antal personer som ansöker om ROT-avdraget."
@@ -67,32 +64,33 @@ const RotavdragSection = () => {
             />
           </div>
         </div>
-        <div className="w-full basis-4/12 md:relative">
-          <div className="flex flex-col gap-6 md:sticky md:top-24 md:gap-8">
-            <h3 className="text-3xl font-medium tracking-wide md:text-4xl lg:text-5xl">
-              Resultat
-            </h3>
-            <p className="whitespace-pre-line text-base md:text-lg">
+        <div className="lg:col-span-5">
+          <div className="flex flex-col gap-5 lg:sticky lg:top-28">
+            <h2 className="text-xl md:text-2xl">Resultat</h2>
+            <p className="text-base text-primary/80">
               Med {numPersons} {numPersons < 2 ? "person" : "personer"} som
               ansöker om ROT-avdrag och en arbetskostnad på{" "}
-              {formatCurrency(workCost)} kr får du ett ROT-avdrag på{" "}
-              {formatCurrency(actualRot)} kr. Detta innebär att du endast
-              betalar {formatCurrency(discountedWorkCost)} kr i arbetskostnad.
-              Materialkostnad på {formatCurrency(materialCost)} kr tillkommer.
-              <br />
-              <br />
-              <strong>
-                Totalt kommer du att betala {formatCurrency(totalCost)} kr för
-                arbetskostnad och materialkostnad. Detta innebär att du sparar{" "}
-                {formatCurrency(totalSavings)} kr i skattereduktion.
+              {formatCurrency(workCost)}
+              {"\u00a0"}kr får du ett ROT-avdrag på {formatCurrency(actualRot)}
+              {"\u00a0"}kr. Detta innebär att du endast betalar{" "}
+              {formatCurrency(discountedWorkCost)}
+              {"\u00a0"}kr i arbetskostnad. Materialkostnad på{" "}
+              {formatCurrency(materialCost)}
+              {"\u00a0"}kr tillkommer.
+            </p>
+            <p aria-live="polite" className="text-base">
+              <strong className="font-medium">
+                Totalt kommer du att betala {formatCurrency(totalCost)}
+                {"\u00a0"}kr för arbetskostnad och materialkostnad. Detta
+                innebär att du sparar {formatCurrency(totalSavings)}
+                {"\u00a0"}kr i skattereduktion.
               </strong>
             </p>
-            <Link
-              href="offertforfragan"
-              className="mt-4 flex items-center justify-center rounded-full bg-cyan-900 px-6 py-2.5 text-base text-background transition-all duration-300 ease-in-out hover:bg-cyan-800"
-            >
-              Begär offert
-            </Link>
+            <Button
+              href="/offertforfragan"
+              text="Begär offert"
+              className="mt-2 w-full"
+            />
           </div>
         </div>
       </div>

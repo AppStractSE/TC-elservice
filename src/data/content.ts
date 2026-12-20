@@ -4,7 +4,7 @@ export const content = {
   theme: {
     primaryColor: "#1B1B1B",
     secondaryColor: "#353535",
-    backgroundColor: "#fdfbf5",
+    backgroundColor: "#ffffff",
     foregroundColor: "#171717",
     accentColor: "#22d3ee",
     maxPageWidth: "1320px",
@@ -67,7 +67,7 @@ export const content = {
         "Tänk dig att alltid ha din elbil redo när du behöver den – oavsett om det är för morgonens pendling, dagens möten eller hemfärden efter en lång arbetsdag. Med våra professionella laddboxinstallationer gör vi det enkelt och bekvämt att ladda din elbil, oavsett om det är hemma, på kontoret eller på företagets parkering.\n\nVi tar hand om allt – från val av laddbox till säker installation – så att du kan köra hållbart och bekymmersfritt. Låt oss hjälpa dig att göra din elbilsladdning smidig och pålitlig, var du än behöver den!",
       description:
         "Vi installerar laddboxar för elbilar, både för privatpersoner och företag.",
-      image: "/image004.webp",
+      image: "/laddbox-utomhus.webp",
     },
     {
       id: "nybyggnation",

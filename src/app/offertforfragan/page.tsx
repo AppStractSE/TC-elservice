@@ -1,10 +1,10 @@
 import ContactSection from "@/components/sections/ContactSection";
 import SubPageHeroSection from "@/components/sections/SubPageHeroSection";
 import { Metadata } from "next";
-import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Offertförfrågan",
+  description: "Få en offert redan idag hos TC Elservice",
   openGraph: {
     title: "TC Elservice | Offertförfrågan",
     description: "Få en offert redan idag hos TC Elservice",
@@ -39,13 +39,13 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <Suspense>
+    <>
       <SubPageHeroSection
         title="Offertförfrågan"
         text="Få en offert redan idag"
         image="/hero-image003.webp"
       />
       <ContactSection />
-    </Suspense>
+    </>
   );
 }

@@ -1,35 +1,25 @@
 "use client";
 import Spinner from "@/components/loaders/Spinner";
+import { content } from "@/data/content";
 import { IContactForm } from "@/types/IContactForm";
-import { useRouter, useSearchParams } from "next/navigation"; // Import useSearchParams from next/navigation
+import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import toast from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
-
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { content } from "@/data/content";
 
 const ContactForm = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const router = useRouter();
-  const searchParams = useSearchParams(); // Initialize useSearchParams
+  // Med JS validerar react-hook-form; utan JS tar webbläsaren över.
+  const [enhanced, setEnhanced] = useState(false);
+
   const {
     register,
     handleSubmit,
     reset,
     setValue,
-    watch,
     formState: { errors, isSubmitting },
-  } = useForm({
+  } = useForm<IContactForm>({
     defaultValues: {
       FullName: "",
       Email: "",
@@ -41,27 +31,12 @@ const ContactForm = () => {
   });
 
   useEffect(() => {
-    const query = searchParams.get("s");
-    if (query) {
-      const service = content.services.find((service) => service.id === query);
-      if (service) {
-        setValue("Service", service.title, { shouldValidate: true });
-        console.log(
-          "Set Service to:",
-          service.title,
-          "Current value:",
-          watch("Service"),
-        );
-      }
-    }
-  }, [searchParams, setValue, watch]);
-
-  const handleServiceChange = (value: string) => {
-    setValue("Service", value, { shouldValidate: true });
-    const newUrl = new URL(window.location.href);
-    newUrl.searchParams.delete("s");
-    router.replace(newUrl.pathname + newUrl.search, { scroll: false });
-  };
+    setEnhanced(true);
+    // Förval av tjänst via ?s=laddbox (från "Jag vill ha en offert")
+    const s = new URLSearchParams(window.location.search).get("s");
+    const service = content.services.find((x) => x.id === s);
+    if (service) setValue("Service", service.title);
+  }, [setValue]);
 
   function generateEmailHTML(data: IContactForm) {
     const formattedMessage = data.Message.replace(/\n/g, "<br>");
@@ -77,14 +52,15 @@ const ContactForm = () => {
       message: data.Message,
       messageHtml: generateEmailHTML(data),
     };
-    toast
-      .promise(
+    try {
+      await toast.promise(
         fetch("/api/contact-form", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(formData),
+        }).then((res) => {
+          if (!res.ok) throw new Error(res.statusText);
+          return res;
         }),
         {
           loading: "Skickar meddelande...",
@@ -92,234 +68,206 @@ const ContactForm = () => {
           error: "Ett fel uppstod.",
         },
         {
-          style: {
-            minWidth: "250px",
-          },
+          style: { minWidth: "250px" },
           position: "bottom-center",
           className: "!bg-primary !text-background",
-          success: {
-            duration: 8000,
-          },
+          success: { duration: 8000 },
         },
-      )
-      .catch((error) => {
-        console.log(error.message);
-      })
-      .then(() => {
-        setFormSubmitted(true);
-        setTimeout(() => {
-          reset();
-        }, 250);
-      });
+      );
+      setFormSubmitted(true);
+      setTimeout(() => reset(), 250);
+    } catch (error) {
+      console.log((error as Error).message);
+    }
   };
 
-  const baseClasses =
-    "text-base w-full px-4 py-2.5 border-primary/25 shadow-sm rounded-md focus:outline-none border tracking-widest ring-0 focus:outline-1 focus:border-primary focus-visible:outline-offset-0 transition-all duration-500 ease-in-out";
+  const field =
+    "block w-full min-h-12 rounded-md border border-primary/20 bg-white px-4 py-3 text-base text-primary shadow-sm transition-colors duration-200 placeholder:text-primary/40 hover:border-primary/40 focus:border-accent-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink aria-[invalid=true]:border-red-700";
 
-  const errorClass =
-    "outline outline-1 outline-offset-0 outline-red-500 placeholder:text-red-500";
-  const errorTextBaseClass =
-    "text-red-500 text-xs font-medium tracking-widest transition-all duration-500 ease-in-out";
-  const errorTextHiddenClasses = "opacity-0 max-h-0 ";
-  const errorTextVisibleClasses = "my-2 opacity-100 max-h-full";
+  const ErrorText = ({ id, message }: { id: string; message?: string }) => (
+    <p
+      id={id}
+      role="alert"
+      className="text-sm font-medium text-red-700 empty:hidden"
+    >
+      {message}
+    </p>
+  );
+
+  if (formSubmitted) {
+    return (
+      <>
+        <Toaster />
+        <div
+          role="status"
+          className="flex flex-col items-start gap-4 border-t-2 border-accent pt-6"
+        >
+          <h2 className="text-2xl md:text-3xl">Meddelande skickat!</h2>
+          <p className="text-primary/80">
+            Tack! Vi återkopplar så fort vi kan.
+          </p>
+          <button
+            type="button"
+            onClick={() => setFormSubmitted(false)}
+            className="mt-2 inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-medium text-background transition-colors hover:bg-secondary"
+          >
+            Stäng
+          </button>
+        </div>
+      </>
+    );
+  }
 
   return (
-    <div className="relative">
+    <>
+      <Toaster />
       <form
+        id="formular"
+        action="/api/contact-form"
+        method="post"
+        noValidate={enhanced}
         onSubmit={handleSubmit(onSubmit)}
-        className="mx-auto flex flex-col gap-3"
+        className="flex flex-col gap-5"
         name="contact-form"
       >
         <input type="hidden" name="required-field" value="contact-form" />
+
         <div className="flex flex-col gap-2">
-          <label className="text-base" htmlFor="FullName">
+          <label className="text-base font-medium" htmlFor="FullName">
             För- och efternamn
           </label>
           <input
-            className={twMerge(
-              baseClasses,
-              errors["FullName"] ? errorClass : "",
-            )}
+            id="FullName"
+            className={field}
             type="text"
+            autoComplete="name"
+            required
+            minLength={2}
+            maxLength={50}
+            aria-invalid={errors.FullName ? true : undefined}
+            aria-describedby="FullName-error"
             {...register("FullName", {
               required: "Fyll i namn",
-              minLength: {
-                value: 2,
-                message: "Minst 2 tecken",
-              },
-              maxLength: {
-                value: 50,
-                message: "Max 50 tecken",
-              },
+              minLength: { value: 2, message: "Minst 2 tecken" },
+              maxLength: { value: 50, message: "Max 50 tecken" },
             })}
           />
-          <p
-            role="alert"
-            className={twMerge(
-              errorTextBaseClass,
-              errors["FullName"]
-                ? errorTextVisibleClasses
-                : errorTextHiddenClasses,
-            )}
-          >
-            {errors.FullName?.message}
-          </p>
+          <ErrorText id="FullName-error" message={errors.FullName?.message} />
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
+          <div className="flex flex-col gap-2">
+            <label className="text-base font-medium" htmlFor="Email">
+              E-postadress
+            </label>
+            <input
+              id="Email"
+              className={field}
+              type="email"
+              autoComplete="email"
+              inputMode="email"
+              required
+              aria-invalid={errors.Email ? true : undefined}
+              aria-describedby="Email-error"
+              {...register("Email", {
+                required: "Fyll i email",
+                pattern: {
+                  value:
+                    /^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/,
+                  message: "Ogiltig emailadress",
+                },
+              })}
+            />
+            <ErrorText id="Email-error" message={errors.Email?.message} />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label className="text-base font-medium" htmlFor="PhoneNumber">
+              Telefonnummer
+            </label>
+            <input
+              id="PhoneNumber"
+              className={field}
+              type="tel"
+              autoComplete="tel"
+              inputMode="tel"
+              required
+              minLength={10}
+              maxLength={20}
+              aria-invalid={errors.PhoneNumber ? true : undefined}
+              aria-describedby="PhoneNumber-error"
+              {...register("PhoneNumber", {
+                onChange: (e) => {
+                  e.target.value = e.target.value.replace(/[^0-9]/g, "");
+                },
+                required: "Fyll i telefonnummer",
+                pattern: {
+                  value: /^[0-9]+$/,
+                  message: "Ogiltigt telefonnummer",
+                },
+                minLength: { value: 10, message: "Minst 10 siffror" },
+                maxLength: { value: 15, message: "Max 15 siffror" },
+              })}
+            />
+            <ErrorText
+              id="PhoneNumber-error"
+              message={errors.PhoneNumber?.message}
+            />
+          </div>
         </div>
 
         <div className="flex flex-col gap-2">
-          <label className="text-base" htmlFor="Email">
-            E-postadress
-          </label>
-          <input
-            className={twMerge(baseClasses, errors["Email"] ? errorClass : "")}
-            type="email"
-            {...register("Email", {
-              required: "Fyll i email",
-              pattern: {
-                value:
-                  /^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/,
-                message: "Ogiltig emailadress",
-              },
-            })}
-          />
-          <p
-            role="alert"
-            className={twMerge(
-              errorTextBaseClass,
-              errors["Email"]
-                ? errorTextVisibleClasses
-                : errorTextHiddenClasses,
-            )}
-          >
-            {errors.Email?.message}
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-2">
-          <label className="text-base" htmlFor="PhoneNumber">
-            Telefonnummer
-          </label>
-          <input
-            className={twMerge(
-              baseClasses,
-              errors["PhoneNumber"] ? errorClass : "",
-            )}
-            type="tel"
-            {...register("PhoneNumber", {
-              onChange: (e) => {
-                e.target.value = e.target.value.replace(/[^0-9]/g, "");
-              },
-              required: "Fyll i telefonnummer",
-              pattern: {
-                value: /^[0-9]+$/,
-                message: "Ogiltigt telefonnummer",
-              },
-              minLength: {
-                value: 10,
-                message: "Minst 10 siffror",
-              },
-              maxLength: {
-                value: 15,
-                message: "Max 15 siffror",
-              },
-            })}
-          />
-          <p
-            role="alert"
-            className={twMerge(
-              errorTextBaseClass,
-              errors["PhoneNumber"]
-                ? errorTextVisibleClasses
-                : errorTextHiddenClasses,
-            )}
-          >
-            {errors.PhoneNumber?.message}
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-2">
-          <label className="text-base" htmlFor="Service">
+          <label className="text-base font-medium" htmlFor="Service">
             Tjänst
           </label>
-          <Select
-            key={watch("Service")}
-            onValueChange={handleServiceChange}
-            value={watch("Service") || ""}
-          >
-            <SelectTrigger
-              className={twMerge(
-                baseClasses,
-                "rounded bg-white",
-                errors["Service"] ? errorClass : "",
-              )}
+          <div className="relative">
+            <select
+              id="Service"
+              className={twMerge(field, "cursor-pointer appearance-none pr-12")}
+              {...register("Service")}
             >
-              <SelectValue placeholder="Vad behöver du hjälp med?" />
-            </SelectTrigger>
-            <SelectContent className="rounded bg-white">
-              <SelectGroup>
-                <SelectLabel>Välj en tjänst</SelectLabel>
-                {content.services.map((service) => (
-                  <SelectItem value={service.title} key={service.id}>
-                    {service.title}
-                  </SelectItem>
-                ))}
-                <SelectItem value="Annat">Annat</SelectItem>
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          <p
-            role="alert"
-            className={twMerge(
-              errorTextBaseClass,
-              errors["Service"]
-                ? errorTextVisibleClasses
-                : errorTextHiddenClasses,
-            )}
-          >
-            {errors.Service?.message}
-          </p>
+              <option value="">Vad behöver du hjälp med?</option>
+              {content.services.map((service) => (
+                <option value={service.title} key={service.id}>
+                  {service.title}
+                </option>
+              ))}
+              <option value="Annat">Annat</option>
+            </select>
+            <ChevronDown
+              aria-hidden
+              size={20}
+              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-primary/60"
+            />
+          </div>
         </div>
 
         <div className="flex flex-col gap-2">
-          <label className="text-base" htmlFor="Message">
+          <label className="text-base font-medium" htmlFor="Message">
             Meddelande
           </label>
           <textarea
+            id="Message"
+            rows={7}
+            required
+            minLength={10}
             maxLength={500}
-            className={twMerge(
-              "h-64 resize-none whitespace-pre-line",
-              baseClasses,
-              errors["Message"] ? errorClass : "",
-            )}
+            className={twMerge(field, "resize-y")}
+            aria-invalid={errors.Message ? true : undefined}
+            aria-describedby="Message-error"
             {...register("Message", {
               required: "Fyll i meddelande",
-              minLength: {
-                value: 10,
-                message: "Minst 10 tecken",
-              },
-              maxLength: {
-                value: 500,
-                message: "Max 500 tecken",
-              },
+              minLength: { value: 10, message: "Minst 10 tecken" },
+              maxLength: { value: 500, message: "Max 500 tecken" },
             })}
-          ></textarea>
-          <p
-            role="alert"
-            className={twMerge(
-              errorTextBaseClass,
-              errors["Message"]
-                ? errorTextVisibleClasses
-                : errorTextHiddenClasses,
-            )}
-          >
-            {errors.Message?.message}
-          </p>
+          />
+          <ErrorText id="Message-error" message={errors.Message?.message} />
         </div>
 
         <button
-          disabled={isSubmitting || formSubmitted}
+          disabled={isSubmitting}
           type="submit"
-          className="inline-flex w-full items-center justify-center rounded-md bg-primary/90 px-4 py-4 text-background ring-1 ring-background backdrop-blur-sm hover:bg-primary"
+          className="inline-flex min-h-14 w-full items-center justify-center rounded-full bg-accent px-6 text-base font-medium text-primary transition-colors duration-200 hover:bg-[#5fe0f3] disabled:opacity-60"
         >
           {isSubmitting ? (
             <Spinner
@@ -330,38 +278,11 @@ const ContactForm = () => {
               width={24}
             />
           ) : (
-            "Skicka"
+            "Skicka förfrågan"
           )}
         </button>
       </form>
-
-      <div
-        className={twMerge(
-          "absolute inset-0 left-0 top-0 -m-2 overflow-hidden backdrop-blur-sm transition-all delay-75 duration-500 ease-in-out lg:backdrop-blur-sm",
-          formSubmitted ? "visible opacity-100" : "invisible opacity-0",
-        )}
-      >
-        <div
-          className={twMerge(
-            "flex h-full transform flex-col items-center justify-center space-y-4 transition-all duration-500 ease-in-out",
-            formSubmitted ? "translate-y-0" : "translate-y-[125%]",
-          )}
-        >
-          <h6 className="text-2xl md:text-3xl lg:text-center">
-            Meddelande skickat!
-          </h6>
-          <p className="whitespace-pre-line text-balance text-xl lg:text-center lg:text-xl">
-            Tack! Vi återkopplar så fort vi kan.
-          </p>
-          <button
-            onClick={() => setFormSubmitted(false)}
-            className="inline-block rounded-md bg-primary p-2 px-4 text-center text-xs text-background transition-all duration-200 ease-in-out"
-          >
-            Stäng
-          </button>
-        </div>
-      </div>
-    </div>
+    </>
   );
 };
 

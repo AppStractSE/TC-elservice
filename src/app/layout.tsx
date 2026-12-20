@@ -1,17 +1,17 @@
 import Footer from "@/components/footer/Footer";
 import Header from "@/components/header/Header";
-import InitializeTheme from "@/components/InitializeTheme";
 import { DMSans } from "@/util/fonts";
 import { Metadata, Viewport } from "next";
-import { Toaster } from "react-hot-toast";
 import "./globals.scss";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dev.tc-elservice.se"),
+  metadataBase: new URL("https://tc-elservice.se"),
   title: {
     template: "%s | TC Elservice",
     default: "Vi har lösningen | TC Elservice",
   },
+  description:
+    "Elektriker i Örebro & Lindesberg. Vi fixar allt från små reparationer till stora elprojekt med kvalitet och snabb service – vi har lösningen!",
   openGraph: {
     title: "TC Elservice",
     description: "Vi har lösningen",
@@ -46,7 +46,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fdfbf5",
+  themeColor: "#ffffff",
+  viewportFit: "cover",
 };
 
 export default async function RootLayout({
@@ -55,14 +56,19 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="sv">
+    <html lang="sv" className={DMSans.variable}>
+      {/* Webbläsartillägg (t.ex. "vc-init") ändrar body-klasser före hydrering */}
       <body
-        className={`${DMSans.className} bg-background text-primary antialiased`}
+        suppressHydrationWarning
+        className="bg-background font-sans text-primary antialiased"
       >
-        <InitializeTheme />
-        <Toaster />
+        <a href="#innehall" className="skip-link">
+          Hoppa till innehållet
+        </a>
         <Header />
-        <main>{children}</main>
+        <main id="innehall" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>
