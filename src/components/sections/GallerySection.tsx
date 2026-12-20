@@ -2,9 +2,11 @@
 
 import LazyImage from "@/components/images/LazyImage";
 import { gallery, GalleryItem } from "@/data/gallery";
-import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import Image from "next/image";
 import { useRef, useState } from "react";
+
+const initialCount = 6;
 
 interface Props {
   title?: string;
@@ -21,11 +23,16 @@ const GallerySection = ({
   service,
   limit = 8,
 }: Props) => {
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const firstExtra = useRef<HTMLAnchorElement>(null);
+  const [expanded, setExpanded] = useState(false);
   const [index, setIndex] = useState<number | null>(null);
   const items = gallery
     .filter((g) => (service ? g.service === service : g.featured))
     .slice(0, limit);
+
+  const canExpand = !service && items.length > initialCount;
 
   if (items.length < 3) return null;
 
@@ -47,12 +54,15 @@ const GallerySection = ({
           {text && <p className="lead text-primary/75">{text}</p>}
         </div>
         <ul
+          id="jobb-bilder"
+          data-collapsed={canExpand && !expanded}
           aria-label={`${title}, bildgalleri`}
-          className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto px-[var(--gutter)] pb-2 [scrollbar-width:thin] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-6"
+          className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-4 lg:grid-cols-3 lg:gap-6"
         >
           {items.map((g, i) => (
-            <li key={g.src} className="w-[72%] shrink-0 snap-start sm:w-auto">
+            <li key={g.src} data-extra={i >= initialCount}>
               <a
+                ref={i === initialCount ? firstExtra : undefined}
                 href={g.src}
                 aria-label={`Förstora bild: ${g.caption}`}
                 className="group flex cursor-zoom-in flex-col gap-3 rounded-lg focus-visible:outline-offset-[-2px]"
@@ -75,7 +85,7 @@ const GallerySection = ({
                     src={g.src}
                     alt=""
                     fill
-                    sizes="(min-width: 1416px) 424px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 72vw"
+                    sizes="(min-width: 1416px) 424px, (min-width: 1024px) 30vw, 46vw"
                     quality={100}
                     className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
                   />
@@ -83,17 +93,40 @@ const GallerySection = ({
                     <Expand size={16} aria-hidden />
                   </span>
                 </div>
-                <span className="text-sm text-primary/70 md:text-base">
+                <span className="text-sm text-primary/70 [overflow-wrap:anywhere] md:text-base">
                   {g.caption}
                 </span>
               </a>
             </li>
           ))}
         </ul>
+        {canExpand && (
+          <button
+            type="button"
+            aria-controls="jobb-bilder"
+            aria-expanded={expanded}
+            className="gallery-toggle hidden min-h-12 items-center gap-2 self-center rounded-full bg-primary px-6 font-medium text-background transition-colors hover:bg-secondary"
+            onClick={(event) => {
+              const button = event.currentTarget;
+              setExpanded(!expanded);
+              requestAnimationFrame(() => {
+                if (expanded) button.scrollIntoView({ block: "nearest" });
+                else firstExtra.current?.focus();
+              });
+            }}
+          >
+            {expanded ? "Visa färre" : "Visa fler"}
+            <ChevronDown
+              size={18}
+              aria-hidden
+              className={expanded ? "rotate-180" : undefined}
+            />
+          </button>
+        )}
         <dialog
           ref={dialog}
           aria-label={title}
-          className="on-dark m-auto max-h-none w-[min(100%,64rem)] max-w-none bg-transparent px-[var(--gutter)] text-white backdrop:bg-black/95"
+          className="gallery-dialog on-dark m-auto max-h-none w-[min(100%,64rem)] max-w-none bg-transparent px-[var(--gutter)] text-white backdrop:bg-black/95"
           onClose={() => setIndex(null)}
           onClick={(event) => {
             if (event.target === event.currentTarget)
@@ -110,14 +143,38 @@ const GallerySection = ({
             </span>
             <button
               type="button"
-              className={control}
+              className={control + " gallery-close"}
               aria-label="Stäng bild"
               onClick={() => dialog.current?.close()}
             >
               <X aria-hidden />
             </button>
           </div>
-          <div className="relative h-[min(49rem,100dvh_-_11rem_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))]">
+          <div
+            className="gallery-photo relative h-[min(49rem,100dvh_-_11rem_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))] touch-pan-y touch-pinch-zoom"
+            onTouchStart={(event) => {
+              const point = event.touches[0];
+              swipe.current =
+                event.touches.length === 1
+                  ? { x: point.clientX, y: point.clientY }
+                  : null;
+            }}
+            onTouchCancel={() => {
+              swipe.current = null;
+            }}
+            onTouchEnd={(event) => {
+              const start = swipe.current;
+              swipe.current = null;
+              if (!start || event.touches.length) return;
+              const point = event.changedTouches[0];
+              const dx = point.clientX - start.x;
+              if (
+                Math.abs(dx) >= 45 &&
+                Math.abs(dx) > Math.abs(point.clientY - start.y) * 1.5
+              )
+                step(dx < 0 ? 1 : -1);
+            }}
+          >
             {current && (
               <Image
                 key={current.src}
@@ -133,7 +190,7 @@ const GallerySection = ({
           <div className="flex items-center justify-between gap-3 py-3">
             <button
               type="button"
-              className={control}
+              className={control + " gallery-prev"}
               aria-label="Föregående bild"
               onClick={() => step(-1)}
             >
@@ -144,7 +201,7 @@ const GallerySection = ({
             </p>
             <button
               type="button"
-              className={control}
+              className={control + " gallery-next"}
               aria-label="Nästa bild"
               onClick={() => step(1)}
             >

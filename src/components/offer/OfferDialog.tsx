@@ -13,57 +13,63 @@ const ContactForm = dynamic(() => import("@/components/forms/ContactForm"), {
 });
 
 interface Props {
-  /** Rendera formuläret (sätts vid första öppning) */
-  active: boolean;
+  active: boolean | null;
+  onClose: () => void;
+  service?: string;
 }
 
 /** Offertförfrågan i modal. Native <dialog>: fokusfälla och Esc ingår. */
-const OfferDialog = forwardRef<HTMLDialogElement, Props>(({ active }, ref) => {
-  const tel = `tel:${content.company.phone.replace(/[^+\d]/g, "")}`;
-  return (
-    <dialog
-      ref={ref}
-      id="offertmodal"
-      aria-labelledby="offertmodal-rubrik"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) e.currentTarget.close();
-      }}
-      className="offer-dialog m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-xl bg-background p-0 text-primary shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
-    >
-      <div className="flex flex-col gap-6 p-5 sm:p-8">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex flex-col gap-2">
-            <h2 id="offertmodal-rubrik" className="text-2xl md:text-3xl">
-              Offertförfrågan
-            </h2>
-            <p className="text-primary/75">
+const OfferDialog = forwardRef<HTMLDialogElement, Props>(
+  ({ active, onClose, service }, ref) => {
+    const tel = `tel:${content.company.phone.replace(/[^+\d]/g, "")}`;
+    return (
+      <dialog
+        ref={ref}
+        onClose={onClose}
+        id="offertmodal"
+        aria-labelledby="offertmodal-rubrik"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) e.currentTarget.close();
+        }}
+        className="offer-dialog m-auto max-h-[calc(100dvh_-_2rem_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))] w-[calc(100%-1rem)] max-w-2xl scroll-pt-20 overflow-y-auto overscroll-contain rounded-xl bg-background p-0 text-primary shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm sm:w-[calc(100%-2rem)]"
+      >
+        <div className="sticky top-0 z-10 flex min-h-16 items-center justify-between gap-2 border-b border-primary/10 bg-background px-4 sm:px-6">
+          <h2 id="offertmodal-rubrik" className="text-xl sm:text-2xl">
+            Offertförfrågan
+          </h2>
+          <form method="dialog">
+            <button
+              aria-label="Stäng"
+              className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-primary/5"
+            >
+              <X aria-hidden size={22} />
+            </button>
+          </form>
+        </div>
+        <div className="flex flex-col gap-4 px-4 pb-5 pt-4 sm:px-6">
+          <div className="text-sm leading-relaxed text-primary/75">
+            <p>
               Berätta kort vad du behöver hjälp med. Normalt återkopplar vi
               redan nästa arbetsdag.
             </p>
-            <p className="text-primary/75">
+            <p>
               Brådskande? Ring{" "}
               <a
                 href={tel}
-                className="whitespace-nowrap font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:text-accent-ink"
+                className="whitespace-nowrap font-medium text-primary underline underline-offset-4 hover:text-accent-ink"
               >
                 {content.company.phone}
               </a>
             </p>
           </div>
-          <form method="dialog">
-            <button
-              aria-label="Stäng"
-              className="-mr-2 -mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-primary/5"
-            >
-              <X aria-hidden size={24} />
-            </button>
-          </form>
+          {active !== null && (
+            <ContactForm key={service} service={service} modalOpen={active} />
+          )}
         </div>
-        {active && <ContactForm />}
-      </div>
-    </dialog>
-  );
-});
+      </dialog>
+    );
+  },
+);
 
 OfferDialog.displayName = "OfferDialog";
 

@@ -1,3 +1,4 @@
+import { content } from "@/data/content";
 import ContactSection from "@/components/sections/ContactSection";
 import SubPageHeroSection from "@/components/sections/SubPageHeroSection";
 import { Metadata } from "next";
@@ -37,7 +38,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ s?: string | string[] }>;
+}) {
+  const { s } = await searchParams;
+  const service = content.services.find((item) => item.id === s);
   return (
     <>
       <SubPageHeroSection
@@ -46,7 +53,7 @@ export default function Page() {
         image="/hero-image003.webp"
         className="min-h-[17rem] md:min-h-[22rem]"
       />
-      <ContactSection />
+      <ContactSection service={service?.title} />
     </>
   );
 }

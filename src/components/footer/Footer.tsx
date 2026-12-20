@@ -1,3 +1,4 @@
+import ServiceOfferLink from "../offer/ServiceOfferLink";
 import { keepTogether } from "@/util/typo";
 import { content } from "@/data/content";
 import { socials } from "@/data/socials";
@@ -10,7 +11,6 @@ const Footer = () => {
     { name: "Om TC Elservice", href: "/om-oss" },
     { name: "Våra tjänster", href: "/vara-tjanster" },
     { name: "Räkna ut ROT-avdrag", href: "/rotavdrag" },
-    { name: "Offertförfrågan", href: "/offertforfragan" },
   ];
   const currentYear = new Date().getFullYear();
   const tel = `tel:${content.company.phone.replace(/[^+\d]/g, "")}`;
@@ -70,6 +70,9 @@ const Footer = () => {
                   </Link>
                 </li>
               ))}
+              <li>
+                <ServiceOfferLink className={link} />
+              </li>
             </ul>
           </nav>
 
@@ -95,7 +98,8 @@ const Footer = () => {
 
         <div className="flex flex-col justify-between gap-2 border-t border-background/15 pt-6 text-sm text-background/60 md:flex-row md:items-center">
           <p>
-            © {currentYear} {content.company.name}. Alla rättigheter förbehållna.
+            © {currentYear} {content.company.name}. Alla rättigheter
+            förbehållna.
           </p>
           <a
             href="https://www.appstract.se"

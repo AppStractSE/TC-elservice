@@ -12,6 +12,7 @@ interface Props {
   /** Valfri ingress under rubriken */
   lead?: string;
   image?: string;
+  imagePosition?: string;
   /** Gör överrubriken till en länk (t.ex. tillbaka till översikten) */
   titleHref?: string;
   /** Valfri knapp under ingressen (ljus variant) */
@@ -26,6 +27,7 @@ const SubPageHeroSection = ({
   text,
   lead,
   image,
+  imagePosition,
   variant = "image",
   titleHref,
   cta,
@@ -82,10 +84,10 @@ const SubPageHeroSection = ({
         fetchPriority="high"
         fill
         alt=""
-        sizes="100vw"
-        quality={70}
+        sizes="(max-width: 640px) 640px, 100vw"
+        quality={85}
         src={image ?? "/hero-image.webp"}
-        className="-z-20 object-cover object-center"
+        className={twMerge("-z-20 object-cover object-center", imagePosition)}
       />
       <div
         aria-hidden

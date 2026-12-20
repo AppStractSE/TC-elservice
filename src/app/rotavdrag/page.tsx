@@ -38,7 +38,32 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page() {
+type Query = Record<string, string | string[] | undefined>;
+
+function readAmount(
+  input: Query[string],
+  min: number,
+  max: number,
+  fallback: number,
+) {
+  if (typeof input !== "string" || !/^\d+$/.test(input)) return fallback;
+  const amount = Number(input);
+  return amount >= min && amount <= max && amount % 100 === 0
+    ? amount
+    : fallback;
+}
+
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<Query>;
+}) {
+  const { personer, arbete, material } = await searchParams;
+  const initial = {
+    persons: personer === "2" ? 2 : 1,
+    work: readAmount(arbete, 1000, 500000, 100000),
+    material: readAmount(material, 0, 500000, 50000),
+  };
   return (
     <>
       <SubPageHeroSection
@@ -46,7 +71,7 @@ export default function Page() {
         text="Räkna ut ROT-avdrag här"
         image="/hero-image005.webp"
       />
-      <RotavdragSection />
+      <RotavdragSection initial={initial} />
     </>
   );
 }

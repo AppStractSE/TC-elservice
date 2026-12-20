@@ -75,7 +75,7 @@ export default async function Page({
         titleHref="/vara-tjanster"
         cta={{
           href: { pathname: "/offertforfragan", query: { s: service.id } },
-          text: "Jag vill ha en offert",
+          text: "Begär offert",
         }}
       />
       <TwoPaneSection
@@ -89,7 +89,7 @@ export default async function Page({
               s: service.id,
             },
           },
-          text: "Jag vill ha en offert",
+          text: "Begär offert",
         }}
       />
       {(service.id === "belysning" || service.id === "elinstallation") && (
@@ -100,7 +100,7 @@ export default async function Page({
         title="Du vet väl om att du kan nyttja ROT-avdrag hos oss?"
       />
       <ServicesSection />
-      <CtaBand />
+      <CtaBand serviceId={service.id} />
     </>
   );
 }

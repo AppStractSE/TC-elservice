@@ -3,10 +3,14 @@ import Range from "@/components/rotavdrag/Range";
 import Button from "@/components/buttons/Button";
 import { useState } from "react";
 
-const RotavdragSection = () => {
-  const [numPersons, setNumPersons] = useState(1);
-  const [workCost, setWorkCost] = useState(100000);
-  const [materialCost, setMaterialCost] = useState(50000);
+const RotavdragSection = ({
+  initial,
+}: {
+  initial: { persons: number; work: number; material: number };
+}) => {
+  const [numPersons, setNumPersons] = useState(initial.persons);
+  const [workCost, setWorkCost] = useState(initial.work);
+  const [materialCost, setMaterialCost] = useState(initial.material);
 
   const maxRotPerPerson = 50000;
   const rotPercentage = 0.3;
@@ -31,14 +35,67 @@ const RotavdragSection = () => {
               {`Med ROT-avdraget kan du få upp till 50 000 kronor i skattereduktion per person och år. Det innebär att du endast behöver betala 70% av arbetskostnaden när du anlitar någon för renoverings- och hantverkstjänster i ditt hem eller fritidshus. \n\nOm du exempelvis har en arbetskostnad på 100 000 kronor kan du få en skattereduktion på 30 000 kronor, vilket sänker din faktiska kostnad till 70 000 kronor. Är ni flera personer i hushållet kan ni tillsammans utnyttja era individuella ROT-avdrag, men den totala skattereduktionen kan aldrig överstiga 30% av arbetskostnaden.\n\nVill du veta exakt hur mycket du kan spara? Testa vår ROT-kalkylator här nedanför och få svaret direkt!`}
             </p>
           </div>
-          <div className="flex flex-col gap-8">
+          <form
+            action="/rotavdrag#resultat"
+            method="get"
+            className="flex flex-col gap-5 [@media(scripting:enabled)]:hidden"
+          >
+            {[
+              {
+                name: "personer",
+                label: "Personer",
+                value: numPersons,
+                min: 1,
+                max: 2,
+                step: 1,
+              },
+              {
+                name: "arbete",
+                label: "Arbetskostnad (kr)",
+                value: workCost,
+                min: 1000,
+                max: 500000,
+                step: 100,
+              },
+              {
+                name: "material",
+                label: "Materialkostnad (kr)",
+                value: materialCost,
+                min: 0,
+                max: 500000,
+                step: 100,
+              },
+            ].map(({ name, label, value, min, max, step }) => (
+              <label key={name} className="flex flex-col gap-2 font-medium">
+                {label}
+                <input
+                  className="min-h-12 rounded-md border border-primary/30 px-4"
+                  type="number"
+                  inputMode="numeric"
+                  name={name}
+                  min={min}
+                  max={max}
+                  step={step}
+                  defaultValue={value}
+                  required
+                />
+              </label>
+            ))}
+            <button
+              type="submit"
+              className="min-h-12 rounded-full bg-accent px-5 font-medium text-primary hover:bg-[#5fe0f3]"
+            >
+              Beräkna ROT-avdrag
+            </button>
+          </form>
+          <div className="hidden flex-col gap-8 [@media(scripting:enabled)]:flex">
             <Range
               title="Personer"
               description="Antal personer som ansöker om ROT-avdraget."
               suffix="st"
               value={numPersons}
-              setValue={(value) => setNumPersons(value === 0 ? 1 : value)}
-              min={0}
+              setValue={setNumPersons}
+              min={1}
               max={2}
               step={1}
             />
@@ -64,7 +121,7 @@ const RotavdragSection = () => {
             />
           </div>
         </div>
-        <div className="lg:col-span-5">
+        <div id="resultat" tabIndex={-1} className="lg:col-span-5">
           <div className="flex flex-col gap-5 lg:sticky lg:top-28">
             <h2 className="text-xl md:text-2xl">Resultat</h2>
             <p className="text-base text-primary/80">

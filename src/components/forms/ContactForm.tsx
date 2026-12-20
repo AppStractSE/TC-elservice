@@ -7,7 +7,15 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { twMerge } from "tailwind-merge";
 
-const ContactForm = () => {
+const ContactForm = ({
+  service = "",
+  modalOpen,
+}: {
+  service?: string;
+  modalOpen?: boolean;
+}) => {
+  const modal = modalOpen !== undefined;
+  const prefix = modal ? "modal-" : "";
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [sendError, setSendError] = useState(false);
   // Med JS validerar react-hook-form; utan JS tar webbläsaren över.
@@ -17,14 +25,14 @@ const ContactForm = () => {
     register,
     handleSubmit,
     reset,
-    setValue,
+    setFocus,
     formState: { errors, isSubmitting },
   } = useForm<IContactForm>({
     defaultValues: {
       FullName: "",
       Email: "",
       PhoneNumber: "",
-      Service: "",
+      Service: service,
       Message: "",
     },
     mode: "onTouched",
@@ -32,11 +40,13 @@ const ContactForm = () => {
 
   useEffect(() => {
     setEnhanced(true);
-    // Förval av tjänst via ?s=laddbox (från "Jag vill ha en offert")
-    const s = new URLSearchParams(window.location.search).get("s");
-    const service = content.services.find((x) => x.id === s);
-    if (service) setValue("Service", service.title);
-  }, [setValue]);
+  }, []);
+  useEffect(() => {
+    if (modalOpen) setFocus("FullName");
+  }, [modalOpen, setFocus]);
+  useEffect(() => {
+    if (modalOpen === false && formSubmitted) setFormSubmitted(false);
+  }, [modalOpen, formSubmitted]);
 
   function generateEmailHTML(data: IContactForm) {
     const formattedMessage = data.Message.replace(/\n/g, "<br>");
@@ -61,7 +71,7 @@ const ContactForm = () => {
       });
       if (!res.ok) throw new Error(res.statusText);
       setFormSubmitted(true);
-      setTimeout(() => reset(), 250);
+      reset();
     } catch {
       setSendError(true);
     }
@@ -93,10 +103,13 @@ const ContactForm = () => {
           </p>
           <button
             type="button"
-            onClick={() => setFormSubmitted(false)}
+            onClick={(event) => {
+              if (modal) event.currentTarget.closest("dialog")?.close();
+              else setFormSubmitted(false);
+            }}
             className="mt-2 inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-medium text-background transition-colors hover:bg-secondary"
           >
-            Stäng
+            {modal ? "Stäng" : "Ny förfrågan"}
           </button>
         </div>
       </>
@@ -106,22 +119,25 @@ const ContactForm = () => {
   return (
     <>
       <form
-        id="formular"
+        id={prefix + "formular"}
         action="/api/contact-form"
         method="post"
         noValidate={enhanced}
         onSubmit={handleSubmit(onSubmit)}
-        className="flex flex-col gap-5"
-        name="contact-form"
+        className={modal ? "flex flex-col gap-3" : "flex flex-col gap-5"}
+        name={prefix + "contact-form"}
       >
         <input type="hidden" name="required-field" value="contact-form" />
 
         <div className="flex flex-col gap-2">
-          <label className="text-base font-medium" htmlFor="FullName">
+          <label
+            className="text-base font-medium"
+            htmlFor={prefix + "FullName"}
+          >
             För- och efternamn
           </label>
           <input
-            id="FullName"
+            id={prefix + "FullName"}
             className={field}
             type="text"
             autoComplete="name"
@@ -129,48 +145,57 @@ const ContactForm = () => {
             minLength={2}
             maxLength={50}
             aria-invalid={errors.FullName ? true : undefined}
-            aria-describedby="FullName-error"
+            aria-describedby={prefix + "FullName-error"}
             {...register("FullName", {
               required: "Fyll i namn",
               minLength: { value: 2, message: "Minst 2 tecken" },
               maxLength: { value: 50, message: "Max 50 tecken" },
             })}
           />
-          <ErrorText id="FullName-error" message={errors.FullName?.message} />
+          <ErrorText
+            id={prefix + "FullName-error"}
+            message={errors.FullName?.message}
+          />
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
           <div className="flex flex-col gap-2">
-            <label className="text-base font-medium" htmlFor="Email">
+            <label className="text-base font-medium" htmlFor={prefix + "Email"}>
               E-postadress
             </label>
             <input
-              id="Email"
+              id={prefix + "Email"}
               className={field}
               type="email"
               autoComplete="email"
               inputMode="email"
               required
               aria-invalid={errors.Email ? true : undefined}
-              aria-describedby="Email-error"
+              aria-describedby={prefix + "Email-error"}
               {...register("Email", {
-                required: "Fyll i email",
+                required: "Fyll i e-postadress",
                 pattern: {
                   value:
                     /^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/,
-                  message: "Ogiltig emailadress",
+                  message: "Ogiltig e-postadress",
                 },
               })}
             />
-            <ErrorText id="Email-error" message={errors.Email?.message} />
+            <ErrorText
+              id={prefix + "Email-error"}
+              message={errors.Email?.message}
+            />
           </div>
 
           <div className="flex flex-col gap-2">
-            <label className="text-base font-medium" htmlFor="PhoneNumber">
+            <label
+              className="text-base font-medium"
+              htmlFor={prefix + "PhoneNumber"}
+            >
               Telefonnummer
             </label>
             <input
-              id="PhoneNumber"
+              id={prefix + "PhoneNumber"}
               className={field}
               type="tel"
               autoComplete="tel"
@@ -179,7 +204,7 @@ const ContactForm = () => {
               minLength={10}
               maxLength={20}
               aria-invalid={errors.PhoneNumber ? true : undefined}
-              aria-describedby="PhoneNumber-error"
+              aria-describedby={prefix + "PhoneNumber-error"}
               {...register("PhoneNumber", {
                 onChange: (e) => {
                   e.target.value = e.target.value.replace(/[^0-9]/g, "");
@@ -194,20 +219,24 @@ const ContactForm = () => {
               })}
             />
             <ErrorText
-              id="PhoneNumber-error"
+              id={prefix + "PhoneNumber-error"}
               message={errors.PhoneNumber?.message}
             />
           </div>
         </div>
 
         <div className="flex flex-col gap-2">
-          <label className="text-base font-medium" htmlFor="Service">
+          <label className="text-base font-medium" htmlFor={prefix + "Service"}>
             Tjänst
           </label>
           <div className="relative">
             <select
-              id="Service"
-              className={twMerge(field, "cursor-pointer appearance-none pr-12")}
+              id={prefix + "Service"}
+              defaultValue={service}
+              className={twMerge(
+                field,
+                "cursor-pointer appearance-none pr-9 max-[379px]:px-2 max-[379px]:pr-7",
+              )}
               {...register("Service")}
             >
               <option value="">Vad behöver du hjälp med?</option>
@@ -221,31 +250,34 @@ const ContactForm = () => {
             <ChevronDown
               aria-hidden
               size={20}
-              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-primary/60"
+              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-primary/60 max-[379px]:right-1"
             />
           </div>
         </div>
 
         <div className="flex flex-col gap-2">
-          <label className="text-base font-medium" htmlFor="Message">
+          <label className="text-base font-medium" htmlFor={prefix + "Message"}>
             Meddelande
           </label>
           <textarea
-            id="Message"
-            rows={7}
+            id={prefix + "Message"}
+            rows={modal ? 3 : 7}
             required
             minLength={10}
             maxLength={500}
             className={twMerge(field, "resize-y")}
             aria-invalid={errors.Message ? true : undefined}
-            aria-describedby="Message-error"
+            aria-describedby={prefix + "Message-error"}
             {...register("Message", {
               required: "Fyll i meddelande",
               minLength: { value: 10, message: "Minst 10 tecken" },
               maxLength: { value: 500, message: "Max 500 tecken" },
             })}
           />
-          <ErrorText id="Message-error" message={errors.Message?.message} />
+          <ErrorText
+            id={prefix + "Message-error"}
+            message={errors.Message?.message}
+          />
         </div>
 
         {sendError && (

@@ -6,12 +6,12 @@ import { ArrowUpRight, Mail, Phone, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { forwardRef } from "react";
-import Button from "@/components/buttons/Button";
 import { mainLinks, serviceLinks } from "./drawerData";
 
 interface Props {
   pathname: string;
   tel: string;
+  offerHref: string;
 }
 
 /**
@@ -19,9 +19,13 @@ interface Props {
  * kommer gratis från webbläsaren.
  */
 const Drawer = forwardRef<HTMLDialogElement, Props>(
-  ({ pathname, tel }, ref) => {
+  ({ pathname, tel, offerHref }, ref) => {
     const close = (e: React.MouseEvent<HTMLDialogElement>) => {
-      if (e.target === e.currentTarget) e.currentTarget.close();
+      if (
+        e.target === e.currentTarget ||
+        (e.target instanceof Element && e.target.closest("a"))
+      )
+        e.currentTarget.close();
     };
 
     return (
@@ -30,10 +34,10 @@ const Drawer = forwardRef<HTMLDialogElement, Props>(
         id="huvudmeny"
         aria-label="Meny"
         onClick={close}
-        className="drawer m-0 h-dvh max-h-none w-full max-w-md overflow-y-auto bg-background p-0 text-primary shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+        className="drawer m-0 h-dvh max-h-none w-full max-w-md scroll-pt-[calc(var(--header-h)+env(safe-area-inset-top))] overflow-y-auto overscroll-contain bg-background p-0 text-primary shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
       >
-        <div className="flex min-h-full flex-col gap-8 px-[var(--gutter)] pb-[max(2rem,env(safe-area-inset-bottom))] pt-[env(safe-area-inset-top)]">
-          <div className="flex h-[var(--header-h)] items-center justify-between">
+        <div className="flex min-h-full flex-col gap-4 px-[var(--gutter)] pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <div className="sticky top-0 z-10 -mx-[var(--gutter)] flex min-h-[calc(var(--header-h)+env(safe-area-inset-top))] items-center justify-between border-b border-primary/10 bg-background px-[var(--gutter)] pt-[env(safe-area-inset-top)]">
             <Image
               src="/logo.png"
               alt="TC Elservice"
@@ -52,34 +56,26 @@ const Drawer = forwardRef<HTMLDialogElement, Props>(
           </div>
 
           <nav aria-label="Meny" className="flex flex-col">
-            {mainLinks
-              .filter((link) => link.href !== "/offertforfragan")
-              .map((link) => {
-                const active =
-                  link.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(link.href);
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    aria-current={active ? "page" : undefined}
-                    className="flex min-h-12 items-center text-xl font-medium tracking-tight transition-colors hover:text-accent-ink aria-[current=page]:text-accent-ink"
-                  >
-                    {keepTogether(link.label)}
-                  </Link>
-                );
-              })}
-            <Button
-              href="/offertforfragan"
-              text="Offertförfrågan"
-              className="mt-5 w-full sm:w-fit"
-            />
+            {mainLinks.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={
+                    link.href === "/offertforfragan" ? offerHref : link.href
+                  }
+                  aria-current={active ? "page" : undefined}
+                  className="flex min-h-11 items-center text-xl font-medium tracking-tight transition-colors hover:text-accent-ink aria-[current=page]:text-accent-ink"
+                >
+                  {keepTogether(link.label)}
+                </Link>
+              );
+            })}
           </nav>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 border-t border-primary/10 pt-5">
             <p className="eyebrow text-primary/70">Våra tjänster</p>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-5">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-4">
               {serviceLinks.map((s) => (
                 <li key={s.href}>
                   <Link
@@ -93,7 +89,6 @@ const Drawer = forwardRef<HTMLDialogElement, Props>(
                         alt=""
                         fill
                         sizes="200px"
-                        quality={60}
                         className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
                       />
                     </span>
@@ -104,7 +99,7 @@ const Drawer = forwardRef<HTMLDialogElement, Props>(
             </ul>
           </div>
 
-          <div className="mt-auto flex flex-col gap-1 border-t border-primary/10 pt-6">
+          <div className="flex flex-col border-t border-primary/10 pt-3">
             <a
               href={tel}
               className="flex min-h-11 items-center gap-3 hover:text-accent-ink"

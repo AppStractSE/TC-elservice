@@ -18,7 +18,11 @@ export default function NotFound() {
           <div className="flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">
             <Button href="/" text="Till startsidan" variant="dark" />
             <Button href="/vara-tjanster" text="Våra tjänster" variant="link" />
-            <Button href="/offertforfragan" text="Boka oss" variant="link" />
+            <Button
+              href="/offertforfragan"
+              text="Begär offert"
+              variant="link"
+            />
           </div>
           <p className="text-primary/75">
             Hittar du inte det du söker? Ring oss på{" "}

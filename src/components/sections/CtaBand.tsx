@@ -3,7 +3,7 @@ import { content } from "@/data/content";
 import { Phone } from "lucide-react";
 
 /** Avslutande uppmaning på undersidorna, direkt före sidfoten. */
-const CtaBand = () => {
+const CtaBand = ({ serviceId }: { serviceId?: string }) => {
   const tel = `tel:${content.company.phone.replace(/[^+\d]/g, "")}`;
   return (
     <section aria-labelledby="cta-rubrik" className="bg-primary/[0.035]">
@@ -19,8 +19,10 @@ const CtaBand = () => {
         </div>
         <div className="flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center md:shrink-0">
           <Button
-            href="/offertforfragan"
-            text="Boka oss"
+            href={
+              serviceId ? "/offertforfragan?s=" + serviceId : "/offertforfragan"
+            }
+            text="Begär offert"
             className="w-full min-[420px]:w-fit"
           />
           <a

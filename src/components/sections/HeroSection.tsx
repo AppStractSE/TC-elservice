@@ -3,7 +3,7 @@ import Button from "../buttons/Button";
 
 const HeroSection = () => {
   return (
-    <section className="on-dark relative isolate flex min-h-[max(70vh,82svh)] items-center overflow-hidden bg-primary text-background lg:min-h-[max(70vh,88svh)]">
+    <section className="on-dark relative isolate flex min-h-[max(70vh,82svh)] items-center overflow-hidden bg-primary text-background lg:min-h-[100svh]">
       <Image
         src="/tc-elservice-vindkraft.webp"
         alt="TC Elservice firmabil vid vindkraftverk i skogen"
@@ -31,7 +31,7 @@ const HeroSection = () => {
           <div className="rise rise-delay mt-2 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap">
             <Button
               href="/offertforfragan"
-              text="Kom i kontakt med oss"
+              text="Begär offert"
               className="w-full min-[480px]:w-fit"
             />
             <Button

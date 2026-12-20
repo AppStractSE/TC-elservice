@@ -58,6 +58,7 @@ export default function Page() {
         title="Om oss"
         text="Allt du förväntar dig"
         image="/hero-image004.webp"
+        imagePosition="max-sm:object-[7%_center]"
       />
       <section className="section">
         <div className="max-page-width grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">

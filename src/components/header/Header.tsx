@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { mainLinks } from "../drawer/drawerData";
 import Drawer from "../drawer/Drawer";
+import { useServiceOffer } from "../offer/ServiceOfferLink";
 import OfferDialog from "../offer/OfferDialog";
 
 const shortcuts = mainLinks.filter(({ href }) =>
@@ -18,7 +19,8 @@ const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const offerRef = useRef<HTMLDialogElement>(null);
-  const [offerActive, setOfferActive] = useState(false);
+  // null före första öppningen. Behåll utkastet när dialogen stängs.
+  const [offerActive, setOfferActive] = useState<boolean | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -36,6 +38,7 @@ const Header = () => {
     offerRef.current?.close();
   }, [pathname]);
 
+  const { service, offerHref } = useServiceOffer();
   const tel = `tel:${content.company.phone.replace(/[^+\d]/g, "")}`;
 
   const linkBase =
@@ -142,9 +145,13 @@ const Header = () => {
             </a>
             {/* Utan JS (eller med Ctrl/Cmd-klick): vanlig länk till sidan. Med JS: modal. */}
             <Link
-              href="/offertforfragan"
-              aria-haspopup="dialog"
-              aria-controls="offertmodal"
+              href={pathname === "/offertforfragan" ? "#formular" : offerHref}
+              aria-haspopup={
+                pathname === "/offertforfragan" ? undefined : "dialog"
+              }
+              aria-controls={
+                pathname === "/offertforfragan" ? undefined : "offertmodal"
+              }
               onClick={(e) => {
                 if (
                   pathname === "/offertforfragan" ||
@@ -166,8 +173,18 @@ const Header = () => {
           </nav>
         </div>
       </header>
-      <Drawer ref={dialogRef} pathname={pathname} tel={tel} />
-      <OfferDialog ref={offerRef} active={offerActive} />
+      <Drawer
+        ref={dialogRef}
+        pathname={pathname}
+        tel={tel}
+        offerHref={offerHref}
+      />
+      <OfferDialog
+        ref={offerRef}
+        active={offerActive}
+        onClose={() => setOfferActive(false)}
+        service={service?.title}
+      />
     </>
   );
 };

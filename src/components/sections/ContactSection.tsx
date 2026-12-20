@@ -2,7 +2,7 @@ import ContactForm from "@/components/forms/ContactForm";
 import { content } from "@/data/content";
 import { Mail, Phone } from "lucide-react";
 
-const ContactSection = () => {
+const ContactSection = ({ service }: { service?: string }) => {
   const tel = `tel:${content.company.phone.replace(/[^+\d]/g, "")}`;
   return (
     <section className="section bg-primary/[0.035] !pt-[var(--section-y)]">
@@ -38,7 +38,7 @@ const ContactSection = () => {
             </a>
             .
           </div>
-          <ContactForm />
+          <ContactForm key={service} service={service} />
         </div>
         <div className="flex flex-col gap-1 lg:col-span-6 lg:row-start-2">
           <p className="eyebrow mb-1 text-primary/70">
